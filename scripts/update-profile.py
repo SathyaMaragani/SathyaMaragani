@@ -82,58 +82,48 @@ TOPIC_MAX_PX = 90
 # ============================================================
 
 P = {
-    # Ground — a deep forest-night green rather than GitHub's neutral slate
-    "bg_darkest":     "#050D0A",
-    "bg_card":        "#0D211A",
-    "bg_surface":     "#0A1B15",
-    "pill":           "#102A21",
-    "track":          "#12291F",
-    "border":         "#1E4034",
-    "border_glow":    "#2F6B52",
-    "band":           "#07130E",
-    "pill_hero":      "#0C2019",
-    "pill_edge":      "#4E8E72",
-    # Dusk valley, sky top to ground
-    "sky_top":        "#245562",
-    "sky_mid":        "#3E7F7C",
-    "sky_haze":       "#86B49C",
-    "sky_horizon":    "#D7C795",
-    "sky_ground":     "#16342B",
-    "cloud_lit":      "#FBEFCB",
-    "cloud_lit2":     "#E4D0A2",
-    "cloud_shade":    "#9DB6A8",
-    "cloud_shade2":   "#6E948F",
-    "mountain":       "#2A5257",
-    "mountain_near":  "#1D3F41",
-    "town":           "#132E2B",
-    "tree_mid":       "#123024",
-    "tree_dark":      "#0A1D16",
-    "leaf_dark":      "#0C2418",
-    "leaf_mid":       "#153A24",
-    "leaf_deep":      "#061710",
-    "leaf_hi":        "#4A6B2E",
-    # Accents
-    "emerald":        "#34D399",
-    "teal":           "#2DD4BF",
-    "lime":           "#86EFAC",
-    "sky":            "#38BDF8",
-    "gold":           "#E9C97E",
-    "gold_bright":    "#FBEFC8",
-    "amber":          "#D9A441",
-    # Type
-    "headline_mint":  "#DCF2E4",
-    "text_bright":    "#EAF7F0",
-    "text_primary":   "#CFE6DA",
-    "text_secondary": "#93B3A6",
-    "text_muted":     "#6C8C7E",
-    "text_dim":       "#4E6E60",
-    # Contribution heat — greens climbing to a harvest gold at the top level
-    "contrib_0":      "#102A20",
-    "contrib_1":      "#14532D",
-    "contrib_2":      "#15803D",
-    "contrib_3":      "#22C55E",
-    "contrib_4":      "#FDE68A",
+    # Ground — the void a projection hangs in, not a page background
+    "void":           "#04060F",
+    "panel":          "#090E1C",
+    "surface":        "#070B16",
+    "pill":           "#0C1324",
+    "track":          "#101829",
+    "edge":           "#1C3350",
+    "edge_glow":      "#22D3EE",
+    "band":           "#05080F",
+    "pill_hero":      "#091120",
+    "pill_edge":      "#22D3EE",
+    # Projector beam — cyan is the carrier, magenta the chroma error
+    "cyan":           "#22D3EE",
+    "cyan_soft":      "#67E8F9",
+    "cyan_pale":      "#A5F3FC",
+    "blue":           "#38BDF8",
+    "magenta":        "#FF2E88",
+    "magenta_soft":   "#FF8FC7",
+    "violet":         "#A855F7",
+    # Hologram scene
+    "grid":           "#1E6E8C",
+    "grid_hot":       "#22D3EE",
+    "sun_hi":         "#FF5FA2",
+    "sun_lo":         "#7C3AED",
+    "horizon":        "#2DD4BF",
+    "star":           "#CFF6FF",
+    "scan":           "#0A1A2A",
+    # Type — phosphor, not ink
+    "holo_white":     "#E8FEFF",
+    "text_bright":    "#DFF7FF",
+    "text_primary":   "#A5D4E6",
+    "text_secondary": "#7AA6C2",
+    "text_muted":     "#587F99",
+    "text_dim":       "#3C586E",
+    # Contribution heat — signal strength, dark blue up through hot magenta
+    "contrib_0":      "#121D33",
+    "contrib_1":      "#124B61",
+    "contrib_2":      "#0E7490",
+    "contrib_3":      "#22D3EE",
+    "contrib_4":      "#FF2E88",
 }
+
 
 # Technology detection: maps language/topic names to display info
 TECH_DB = {
@@ -242,9 +232,12 @@ def truncate(text, max_len, suffix="..."):
 _NARROW = set("ijltfrI.,:;'`|!()[]{}/\\ ")
 _WIDE = set("mwMW@%")
 
-def char_width(ch, bold=False):
+def char_width(ch, bold=False, mono=False):
     """Approximate advance width of one character, in em units."""
     cp = ord(ch)
+    if mono:
+        # One advance for every glyph, full-width ranges excepted.
+        return 1.0 if (cp > 0x2E80 or 0x2190 <= cp <= 0x2BFF) else 0.60
     # Emoji, CJK, and other full-width glyphs occupy roughly a full em (or more).
     if cp > 0x2E80 or 0x2190 <= cp <= 0x2BFF:
         return 1.15
@@ -258,11 +251,11 @@ def char_width(ch, bold=False):
         w = 0.53
     return w * (1.06 if bold else 1.0)
 
-def text_width(text, font_size, bold=False):
+def text_width(text, font_size, bold=False, mono=False):
     """Approximate rendered pixel width of `text` at `font_size`."""
-    return sum(char_width(c, bold) for c in str(text)) * font_size
+    return sum(char_width(c, bold, mono) for c in str(text)) * font_size
 
-def fit_text(text, max_px, font_size, bold=False, suffix="…"):
+def fit_text(text, max_px, font_size, bold=False, suffix="…", mono=False):
     """
     Trim `text` so it renders within `max_px` at `font_size`, appending an
     ellipsis when trimmed. Width-based, so CAPS/CJK/emoji cannot overflow the
@@ -271,14 +264,14 @@ def fit_text(text, max_px, font_size, bold=False, suffix="…"):
     if not text:
         return ""
     text = str(text)
-    if text_width(text, font_size, bold) <= max_px:
+    if text_width(text, font_size, bold, mono) <= max_px:
         return text
-    budget = max_px - text_width(suffix, font_size, bold)
+    budget = max_px - text_width(suffix, font_size, bold, mono)
     if budget <= 0:
         return ""
     out, used = [], 0.0
     for ch in text:
-        w = char_width(ch, bold) * font_size
+        w = char_width(ch, bold, mono) * font_size
         if used + w > budget:
             break
         out.append(ch)
@@ -726,11 +719,16 @@ ANIM_CSS = """<style>
     .breathe{animation:breathe 6s ease-in-out infinite}
     .sheen{animation:sheen 6s ease-in-out infinite}
     .glow{animation:glow 4.5s ease-in-out infinite}
-    .sway{animation:sway 9s ease-in-out infinite;transform-box:view-box}
-    .float{animation:float 30s ease-in-out infinite}
     .twinkle{animation:twinkle 4s ease-in-out infinite}
     .blink{animation:blink 5s ease-in-out infinite}
     .shoot{animation:shoot 12s ease-in infinite;opacity:0}
+    .flick{animation:flick 7s steps(1,end) infinite}
+    .slice{animation:slice 5.5s steps(1,end) infinite}
+    .chroma{animation:chroma 3.5s ease-in-out infinite}
+    .hum{animation:hum 4s ease-in-out infinite}
+    .jitter{animation:jitter 6s steps(1,end) infinite}
+    .scanfall{animation:scanfall 7s linear infinite}
+    .sweep{animation:sweep 9s linear infinite}
     @keyframes fade{from{opacity:0}}
     @keyframes rise{from{opacity:0;transform:translateY(14px)}}
     @keyframes grow{from{transform:scaleX(0)}}
@@ -740,11 +738,16 @@ ANIM_CSS = """<style>
     @keyframes breathe{0%,100%{opacity:.5}50%{opacity:1}}
     @keyframes sheen{0%{transform:translateX(0)}70%,100%{transform:translateX(420px)}}
     @keyframes glow{0%,100%{opacity:.3}50%{opacity:.8}}
-    @keyframes sway{0%,100%{transform:rotate(-2.6deg)}50%{transform:rotate(2.6deg)}}
-    @keyframes float{0%,100%{transform:translateX(0)}50%{transform:translateX(26px)}}
     @keyframes twinkle{0%,100%{opacity:1}50%{opacity:.18}}
     @keyframes blink{0%,100%{opacity:1}42%{opacity:.12}}
     @keyframes shoot{0%{opacity:0;transform:translate(0,0)}3%{opacity:1}13%{opacity:0;transform:translate(330px,175px)}100%{opacity:0;transform:translate(330px,175px)}}
+    @keyframes flick{0%,95%,100%{opacity:1}96%{opacity:.5}97.5%{opacity:.88}}
+    @keyframes slice{0%,90%,100%{transform:translateX(0)}91.5%{transform:translateX(-7px)}94%{transform:translateX(5px)}96%{transform:translateX(0)}}
+    @keyframes chroma{0%,100%{transform:translateX(0)}50%{transform:translateX(1.6px)}}
+    @keyframes hum{0%,100%{opacity:.82}50%{opacity:1}}
+    @keyframes jitter{0%,86%,100%{transform:translate(0,0)}88%{transform:translate(1px,-1px)}91%{transform:translate(-1px,1px)}94%{transform:translate(0,0)}}
+    @keyframes scanfall{from{transform:translateY(-120px)}to{transform:translateY(340px)}}
+    @keyframes sweep{0%,72%{opacity:0;transform:translateY(0)}74%{opacity:.55}80%{opacity:0;transform:translateY(300px)}100%{opacity:0;transform:translateY(300px)}}
   </style>"""
 
 def _d(seconds):
@@ -764,6 +767,26 @@ def _drawn(length, delay=0.2):
     """
     return (f' stroke-dasharray="{length:.0f}" stroke-dashoffset="0" class="draw"'
             f' style="--len:{length:.0f};animation-delay:{delay:.2f}s"')
+
+def _chamfer(x, y, w, h, n=11):
+    """
+    Notched-corner panel outline — the top-left and bottom-right corners cut
+    away, which reads as apparatus rather than as a rounded UI card.
+    """
+    return (f"M{x + n} {y} H{x + w} V{y + h - n} L{x + w - n} {y + h} "
+            f"H{x} V{y + n} Z")
+
+def _chamfer_len(w, h, n=11):
+    """Outline length of _chamfer: two corners lose 2n of straight edge each
+    and gain a diagonal. The self-drawing stroke needs the real figure — a
+    dasharray shorter than its path repeats and shows a second segment."""
+    return 2 * (w + h) - 4 * n + 2 * n * 1.41421
+
+def _holo_frame(x, y, w, h, fill, stroke, sw=0.9, delay=None, n=11):
+    """One chamfered panel, optionally drawing its own outline on load."""
+    drawn = "" if delay is None else _drawn(_chamfer_len(w, h, n), delay)
+    return (f'<path d="{_chamfer(x, y, w, h, n)}" fill="{fill}" stroke="{stroke}" '
+            f'stroke-width="{sw}"{drawn}/>')
 
 def _rule(x1, y, x2, color, delay=0.2, width=1, loop=True, period=7.0):
     """
@@ -940,373 +963,236 @@ CARD_ICONS = {
 # ============================================================
 # SVG GENERATION — Hero Banner
 #
-# A painted dusk valley: teal sky, cumulus catching the last warm light, a
-# ridgeline, a lit town at the horizon, a conifer treeline, and heavy
-# foliage framing both upper corners. Everything is vector — no raster, no
-# external reference — so it stays a few tens of KB and scales cleanly.
+# A retro hologram: a projection standing in a void over a perspective
+# grid, carried on a cyan beam with magenta chroma error, cut by
+# scanlines and interrupted by occasional signal dropout.
+#
+# Everything is vector. The noise is feTurbulence rather than a raster
+# tile, because validate_svg bans <image> — and a filter also costs no
+# bytes. Turbulence repaints every frame, so it stays in this one banner
+# and never in the nine panels further down the page.
 # ============================================================
 
-def _generate_stars_svg(count=26, w=840, h=110, seed=42):
-    """A handful of early stars. The sky is bright here, so they are sparse
-    and dim; base brightness rides on fill-opacity so they keep their depth
-    when the CSS animation is switched off."""
-    rng = random.Random(seed)
-    stars = []
-    for _ in range(count):
-        x = rng.randint(0, w)
-        y = rng.randint(4, h)
-        r = round(rng.uniform(0.4, 1.1), 2)
-        op = round(rng.uniform(0.18, 0.6), 2)
-        dur = round(rng.uniform(2.5, 7.0), 1)
-        delay = round(rng.uniform(0, 6), 1)
-        stars.append(
-            f'<circle cx="{x}" cy="{y}" r="{r}" fill="#FFF8E4" fill-opacity="{op}" '
-            f'class="twinkle" style="animation-duration:{dur}s;animation-delay:{delay}s"/>')
-    return "\n    ".join(stars)
-
-def _cloud(x, y, scale, seed, dur, delay):
-    """One cumulus: a shadowed body with a lit crown riding on top of it.
-
-    Clouds only breathe sideways a few pixels rather than crossing the sky —
-    a full traverse would leave the composition looking different every time
-    someone loads the page.
-    """
-    rng = random.Random(seed)
-    base, cx = [], 0.0
-    for _ in range(rng.randint(4, 6)):
-        r = rng.uniform(15, 27)
-        base.append((cx, -rng.uniform(0, 5), r))
-        cx += r * rng.uniform(0.78, 1.15)
-    right = max(px + pr for px, _, pr in base)
-
-    # A second, smaller tier riding between the base puffs domes the mass;
-    # a single row of circles reads as a caterpillar, not a cumulus.
-    upper = []
-    for i in range(len(base) - 1):
-        (x1, _, r1), (x2, _, r2) = base[i], base[i + 1]
-        r = (r1 + r2) * 0.5 * rng.uniform(0.55, 0.8)
-        upper.append(((x1 + x2) / 2, -(r1 + r2) * 0.5 * rng.uniform(0.45, 0.7), r))
-    if len(base) > 2:
-        mid = base[len(base) // 2]
-        upper.append((mid[0] + rng.uniform(-6, 6), -mid[2] * rng.uniform(0.95, 1.25),
-                      mid[2] * rng.uniform(0.5, 0.68)))
-    puffs = base + upper
-
-    body = "".join(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{pr:.1f}"/>'
-                   for px, py, pr in puffs)
-    body += f'<rect x="-8" y="-4" width="{right + 14:.1f}" height="16" rx="8"/>'
-    # The light sits low on the horizon, so the crown lifts up and to the left
-    crown = "".join(f'<circle cx="{px - 2.5:.1f}" cy="{py - pr * 0.42:.1f}" r="{pr * 0.74:.1f}"/>'
-                    for px, py, pr in puffs)
-
-    return (f'<g transform="translate({x},{y}) scale({scale})" filter="url(#cloudSoft)">'
-            f'<g class="float" style="animation-duration:{dur}s;animation-delay:{delay}s">'
-            f'<g fill="url(#cloudShade)">{body}</g>'
-            f'<g fill="url(#cloudLit)">{crown}</g>'
-            f'</g></g>')
-
-def _generate_clouds_svg():
-    """Cumulus banks: heavy ones stacked at the horizon, wisps higher up."""
-    # (x, y, scale, seed, drift seconds, delay)
-    specs = [
-        (300, 172, 1.90, 3, 31, -8),  (474, 156, 1.45, 9, 26, -21),
-        (120, 178, 1.15, 5, 35, -3),  (-34, 150, 0.90, 8, 29, -30),
-        (556, 190, 0.85, 12, 38, -14), (226, 104, 0.50, 17, 41, -40),
-        (398, 88,  0.42, 21, 23, -19),
-    ]
-    return "\n    ".join(_cloud(*s) for s in specs)
-
-def _generate_mountains_svg(w=840, base=196, seed=5):
-    """Two ridgelines — a hazy far range, a darker near one."""
-    rng = random.Random(seed)
-
-    def ridge(y0, amp, step, fill, opacity):
-        pts, x = [], -20.0
-        while x < w + 20:
-            pts.append((x, y0 - rng.uniform(0, amp)))
-            x += rng.uniform(step * 0.55, step * 1.5)
-        pts.append((w + 20, y0 - rng.uniform(0, amp)))
-        d = (f'M{pts[0][0]:.0f} {pts[0][1]:.0f} '
-             + " ".join(f'L{px:.0f} {py:.0f}' for px, py in pts[1:]))
-        return (f'<path d="{d} L{w + 20} {base + 70} L-20 {base + 70} Z" '
-                f'fill="{fill}" opacity="{opacity}"/>')
-
-    return (ridge(base - 8, 26, 78, P["mountain"], "0.55")
-            + "\n    " + ridge(base + 4, 15, 54, P["mountain_near"], "0.75"))
-
-def _generate_town_svg(w=840, base_y=236, seed=123):
-    """The town at the horizon: low blocks, warm windows, a few of which
-    blink so it reads as inhabited rather than printed."""
+def _starfield(count=48, w=840, h=186, seed=42):
+    """Dust in the projector beam. Brightness rides on fill-opacity so the
+    depth survives with the CSS animation switched off."""
     rng = random.Random(seed)
     out = []
-    lit = ["#FFD79A", "#FFC46B", "#FFEFC7", "#FFB74D"]
-    x = 120
-    while x < w - 90:
-        bw = rng.uniform(7, 17)
-        bh = rng.uniform(7, 24)
-        y = base_y - bh + rng.uniform(-2.5, 2.5)
-        out.append(f'<rect x="{x:.1f}" y="{y:.1f}" width="{bw:.1f}" height="{bh:.1f}" '
-                   f'fill="{P["town"]}" opacity="{rng.uniform(0.34, 0.55):.2f}"/>')
-        for row in range(int(bh // 7)):
-            for col in range(max(1, int(bw // 6))):
-                if rng.random() > 0.55:
-                    continue
-                wx = x + 2.5 + col * 6
-                wy = y + 3 + row * 7
-                if wx > x + bw - 2.5:
-                    continue
-                cls = ""
-                if rng.random() > 0.85:
-                    cls = (f' class="blink" style="animation-duration:{rng.uniform(3, 9):.1f}s;'
-                           f'animation-delay:{rng.uniform(0, 6):.1f}s"')
-                out.append(f'<rect x="{wx:.1f}" y="{wy:.1f}" width="2" height="2" '
-                           f'fill="{rng.choice(lit)}" fill-opacity="{rng.uniform(0.4, 0.9):.2f}"{cls}/>')
-        x += bw + rng.uniform(1.5, 7)
+    for _ in range(count):
+        x, y = rng.randint(0, w), rng.randint(4, h)
+        r = round(rng.uniform(0.35, 1.15), 2)
+        op = round(rng.uniform(0.18, 0.75), 2)
+        out.append(
+            f'<circle cx="{x}" cy="{y}" r="{r}" fill="{P["star"]}" fill-opacity="{op}" '
+            f'class="twinkle" style="animation-duration:{rng.uniform(2.5, 7):.1f}s;'
+            f'animation-delay:{rng.uniform(0, 6):.1f}s"/>')
     return "\n    ".join(out)
 
-def _conifer(x, base, h, bw, fill, opacity):
-    """A stylised fir, drawn as one zigzag silhouette."""
-    d = (f'M{x:.1f} {base - h:.1f} '
-         f'L{x + bw*0.22:.1f} {base - h*0.60:.1f} L{x + bw*0.12:.1f} {base - h*0.63:.1f} '
-         f'L{x + bw*0.34:.1f} {base - h*0.28:.1f} L{x + bw*0.20:.1f} {base - h*0.31:.1f} '
-         f'L{x + bw*0.50:.1f} {base:.1f} L{x - bw*0.50:.1f} {base:.1f} '
-         f'L{x - bw*0.20:.1f} {base - h*0.31:.1f} L{x - bw*0.34:.1f} {base - h*0.28:.1f} '
-         f'L{x - bw*0.12:.1f} {base - h*0.63:.1f} L{x - bw*0.22:.1f} {base - h*0.60:.1f} Z')
-    return f'<path d="{d}" fill="{fill}" opacity="{opacity}"/>'
+def _grid_floor(w=840, horizon=188, bottom=258, vx=420):
+    """
+    The perspective floor. Horizontals bunch towards the horizon on a
+    squared falloff; verticals fan from the vanishing point, so the two
+    families agree about where infinity is.
+    """
+    depth = bottom - horizon
+    lines = []
+    for i in range(1, 13):                       # horizontals, near to far
+        t = (i / 12) ** 2
+        y = bottom - depth * t
+        op = 0.18 + 0.52 * (1 - t)
+        lines.append(f'<line x1="0" y1="{y:.1f}" x2="{w}" y2="{y:.1f}" '
+                     f'stroke="{P["grid"]}" stroke-width="{0.5 + 0.7*(1-t):.2f}" '
+                     f'opacity="{op:.2f}"/>')
+    for k in range(-11, 12):                     # verticals, fanned
+        spread = k * 86
+        lines.append(f'<line x1="{vx}" y1="{horizon}" x2="{vx + spread}" y2="{bottom}" '
+                     f'stroke="{P["grid"]}" stroke-width="0.7" '
+                     f'opacity="{max(0.10, 0.42 - abs(k) * 0.026):.2f}"/>')
+    return "\n    ".join(lines)
 
-def _generate_treeline_svg(w=840, base=274, seed=31):
-    """The near treeline: a dark band of firs closing off the valley."""
-    rng = random.Random(seed)
-    out, x = [], -10.0
-    while x < w + 10:
-        h = rng.uniform(22, 46)
-        bw = h * rng.uniform(0.42, 0.66)
-        out.append(_conifer(x, base, h, bw, P["tree_mid"], f"{rng.uniform(0.75, 1.0):.2f}"))
-        x += bw * rng.uniform(0.34, 0.62)
-    # A few tall ones in front for depth
-    for tx, th in [(452, 82), (612, 64), (208, 58), (742, 76), (96, 52), (338, 56)]:
-        out.append(_conifer(tx, base + 6, th, th * 0.46, P["tree_dark"], "0.96"))
+def _sun(cx=578, cy=168, r=52):
+    """The horizon disc, sliced by widening gaps — the one retro motif the
+    whole look hangs on. Clipped to sit behind the horizon line."""
+    cuts = []
+    for i in range(7):
+        y = cy - r + 26 + i * 9 + i * i * 0.8
+        if y > cy + r:
+            break
+        cuts.append(f'<rect x="{cx - r - 2}" y="{y:.1f}" width="{2*r + 4}" '
+                    f'height="{2.2 + i * 0.75:.1f}" fill="{P["void"]}" opacity="0.92"/>')
+    return (f'<g clip-path="url(#aboveHorizon)">'
+            f'<circle cx="{cx}" cy="{cy}" r="{r}" fill="url(#sunGrad)"/>'
+            f'{"".join(cuts)}</g>')
+
+def _hud_frame(w=840, h=300, m=13):
+    """Corner brackets and a hairline — the projection has an apparatus."""
+    arm, out = 26, []
+    for dx, dy in ((0, 0), (1, 0), (0, 1), (1, 1)):
+        x = m if not dx else w - m
+        y = m if not dy else h - m
+        sx = 1 if not dx else -1
+        sy = 1 if not dy else -1
+        out.append(f'<path d="M{x} {y + sy*arm} L{x} {y} L{x + sx*arm} {y}" '
+                   f'fill="none" stroke="{P["cyan"]}" stroke-width="1.4" opacity="0.75"/>')
+    out.append(f'<rect x="{m}" y="{m}" width="{w - 2*m}" height="{h - 2*m}" fill="none" '
+               f'stroke="{P["cyan"]}" stroke-width="0.6" opacity="0.18"/>')
     return "\n    ".join(out)
 
-def _leaf(x, y, rot, scale, fill, opacity):
-    return (f'<path transform="translate({x:.1f},{y:.1f}) rotate({rot}) scale({scale})" '
-            f'd="M0 0 C7 -9 20 -9 27 0 C20 9 7 9 0 0 Z" fill="{fill}" opacity="{opacity}"/>')
+def _glitch_text(text, x, y, size, weight, family, fill, cls="", delay=0.0):
+    """
+    One line of type with chroma error: a cyan and a magenta copy drifting
+    a pixel or two behind the real glyphs.
 
-def _bough(ax, ay, branch, reach, drop, count, seed, xdir, delay, scale_lo, scale_hi):
-    """One leafy bough anchored to a corner, swaying on a slow loop."""
-    rng = random.Random(seed)
-    shades = [P["leaf_dark"], P["leaf_mid"], P["leaf_dark"], P["leaf_deep"], P["leaf_hi"]]
-    leaves = []
-    for i in range(count):
-        t = i / max(1, count - 1)
-        lx = xdir * (6 + reach * t) + rng.uniform(-16, 16)
-        ly = rng.uniform(-6, 10) + drop * t + rng.uniform(-14, 18)
-        rot = rng.uniform(-80, 25) * xdir + (180 if rng.random() > 0.5 else 0)
-        sc = rng.uniform(scale_lo, scale_hi)
-        # The light comes from the horizon, so only a few leaves catch it
-        shade = P["leaf_hi"] if rng.random() > 0.88 else rng.choice(shades[:4])
-        leaves.append(_leaf(lx, ly, f"{rot:.0f}", f"{sc:.2f}", shade,
-                            f"{rng.uniform(0.7, 1.0):.2f}"))
-    return (f'<g transform="translate({ax},{ay})">'
-            f'<g class="sway" style="transform-origin:{ax}px {ay}px;animation-delay:{delay}s">'
-            f'<path d="{branch}" stroke="{P["leaf_dark"]}" stroke-width="3.4" fill="none" '
-            f'stroke-linecap="round"/>'
-            f'{"".join(leaves)}</g></g>')
-
-def _generate_foliage_svg(w=840):
-    """Foliage framing: a heavy bough over the top-left, a lighter one over
-    the top-right, and a canopy anchored to the right edge."""
-    return "\n    ".join([
-        _bough(0, -10, "M-10 0 C70 18 160 34 268 44", 268, 52, 46, 11, 1, 0.0, 0.55, 1.45),
-        _bough(0, 34, "M-8 0 C40 22 92 40 150 50", 150, 54, 22, 23, 1, 0.9, 0.5, 1.15),
-        _bough(w, -10, "M8 0 C-56 16 -118 32 -186 46", 186, 48, 34, 7, -1, 1.4, 0.5, 1.3),
-        _bough(w, 176, "M6 0 C-22 20 -38 50 -46 92", 46, 104, 26, 29, -1, 2.1, 0.6, 1.3),
-    ])
+    The copies are real <text> elements, not <use> clones — validate_svg
+    bans <use> and every href, so the usual RGB-split trick would fail the
+    run rather than render.
+    """
+    common = (f'x="{x}" y="{y}" font-size="{size}" font-weight="{weight}" '
+              f'font-family="{family}"')
+    style = f' style="animation-delay:{delay:.2f}s"' if delay else ""
+    return (
+        f'<g class="chroma" style="animation-delay:0s">'
+        f'<text {common} fill="{P["cyan"]}" opacity="0.55" transform="translate(-2.2,0)">{text}</text>'
+        f'</g>'
+        f'<g class="chroma" style="animation-delay:-1.75s">'
+        f'<text {common} fill="{P["magenta"]}" opacity="0.5" transform="translate(2.2,0)">{text}</text>'
+        f'</g>'
+        f'<text {common} fill="{fill}"{(" class=" + chr(34) + cls + chr(34)) if cls else ""}{style}>{text}</text>')
 
 def generate_hero_svg(config):
-    """Hero banner: a painted dusk valley with the headline set over it."""
+    """Hero banner: a glitching hologram over a retro grid horizon."""
     W, H = 840, 300
-    BAND_Y = 262                      # dark strip the interest pills sit on
 
-    name_raw = fit_text(config.get("name") or "DEVELOPER", 330, 46, bold=True)
-    name = safe_text(name_raw)
-    # Where the headline ends, so the accent rule can sit exactly under it
-    head_w = text_width("I'm", 46, bold=True) + 14 + text_width(name_raw, 46, bold=True)
-    subtitle_raw = fit_text(config.get("hero_subtitle", ""), 520, 15)
+    raw_name = fit_text(config.get("name") or "DEVELOPER", 330, 44, bold=True)
+    name = safe_text(raw_name.upper())
+    subtitle_raw = fit_text(config.get("hero_subtitle", ""), 500, 11, mono=True)
     subtitle = safe_text(subtitle_raw)
     side_text = config.get("side_text") or []
     interests = config.get("interests") or []
 
-    # Interest tags, sitting on the dark band
-    tags_svg = ""
-    tag_x = 34
+    # Terminal chips along the base band
+    tags_svg, tag_x = "", 30
     for i, interest in enumerate(interests):
-        label = fit_text(interest, 130, 11)
-        text_len = text_width(label, 11) + 26
-        if tag_x + text_len > W - 28:
-            break  # Stop if we'd overflow
+        label = fit_text(str(interest).upper(), 128, 9.5, mono=True)
+        tw = text_width(label, 9.5, mono=True) + 26
+        if tag_x + tw > W - 26:
+            break
         tags_svg += (
-            f'<g transform="translate({tag_x:.1f},{BAND_Y + 6})">'
-            f'<g class="rise"{_d(0.6 + i * 0.09)}>'
-            f'<rect width="{text_len:.1f}" height="26" rx="13" '
-            f'fill="{P["pill_hero"]}" stroke="{P["pill_edge"]}" stroke-width="1"/>'
-            f'<text x="{text_len/2:.1f}" y="17" text-anchor="middle" '
-            f'font-size="11" fill="{P["text_bright"]}" font-family="{SANS}">'
+            f'<g transform="translate({tag_x:.1f},{H - 36})">'
+            f'<g class="rise"{_d(0.55 + i * 0.08)}>'
+            f'<path d="M0 4 L4 0 H{tw - 4:.1f} L{tw:.1f} 4 V18 L{tw - 4:.1f} 22 H4 L0 18 Z" '
+            f'fill="{P["pill_hero"]}" stroke="{P["pill_edge"]}" stroke-width="0.9" opacity="0.92"/>'
+            f'<text x="{tw/2:.1f}" y="14.6" text-anchor="middle" font-size="9.5" '
+            f'letter-spacing="1.1" fill="{P["cyan_pale"]}" font-family="{MONO}">'
             f'{safe_text(label)}</text></g></g>\n    ')
-        tag_x += text_len + 10
+        tag_x += tw + 9
 
-    # Handwritten margin note, tilted like a scribble in the margin
+    # Right-hand data column, stacked like a readout
     side_svg = ""
-    lines = [str(x) for x in side_text[:5]]
-    for i, word in enumerate(lines):
-        label = word.capitalize() if word.isupper() else word
+    for i, word in enumerate([str(x) for x in side_text[:5]]):
         side_svg += (
-            f'<text x="{W - 44}" y="{104 + i * 34}" text-anchor="end" font-size="22" '
-            f'fill="{P["gold"]}" opacity="0.9" font-family="{HAND}" '
-            f'class="rise"{_d(0.75 + i * 0.12)}>{safe_text(fit_text(label, 210, 22))}</text>\n    ')
+            f'<text x="{W - 34}" y="{96 + i * 23}" text-anchor="end" font-size="11.5" '
+            f'letter-spacing="2.6" fill="{P["cyan_soft"]}" opacity="0.8" '
+            f'font-family="{MONO}" class="rise"{_d(0.7 + i * 0.1)}>'
+            f'{safe_text(fit_text(word.upper(), 190, 11.5, mono=True))}</text>\n    ')
     if side_svg:
-        # …with the little underline flourish under the last line
-        flourish_y = 104 + (len(lines) - 1) * 34 + 12
-        side_svg += (f'<path d="M{W - 150} {flourish_y} C{W - 116} {flourish_y + 5}, '
-                     f'{W - 82} {flourish_y + 4}, {W - 46} {flourish_y - 2}" '
-                     f'stroke="{P["gold"]}" stroke-width="1.4" fill="none" opacity="0.65" '
-                     f'stroke-linecap="round" class="fade"{_d(1.25)}/>')
-        side_svg = f'<g transform="rotate(-8 {W - 44} 150)">\n    {side_svg}</g>'
-
-    # The subtitle crosses the bright horizon, so it gets its own soft scrim
-    sub_w = text_width(subtitle_raw, 15) + 34
-    sub_scrim = (f'<rect x="36" y="170" width="{sub_w:.1f}" height="30" rx="15" '
-                 f'fill="{P["bg_darkest"]}" opacity="0.42" filter="url(#scrimBlur)"/>'
-                 if subtitle_raw else "")
+        side_svg += (f'<line x1="{W - 150}" y1="{96 + len(side_text[:5]) * 23 - 12}" '
+                     f'x2="{W - 34}" y2="{96 + len(side_text[:5]) * 23 - 12}" '
+                     f'stroke="{P["magenta"]}" stroke-width="1" opacity="0.6"/>')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0.12" y2="1">
-      <stop offset="0%" stop-color="{P["sky_top"]}"/>
-      <stop offset="34%" stop-color="{P["sky_mid"]}"/>
-      <stop offset="60%" stop-color="{P["sky_haze"]}"/>
-      <stop offset="78%" stop-color="{P["sky_horizon"]}"/>
-      <stop offset="100%" stop-color="{P["sky_ground"]}"/>
+    <linearGradient id="voidGrad" x1="0" y1="0" x2="0.15" y2="1">
+      <stop offset="0%" stop-color="{P["void"]}"/>
+      <stop offset="55%" stop-color="#0A0A1E"/>
+      <stop offset="100%" stop-color="#120A24"/>
     </linearGradient>
-    <linearGradient id="cloudLit" x1="0" y1="0" x2="0.2" y2="1">
-      <stop offset="0%" stop-color="{P["cloud_lit"]}"/>
-      <stop offset="100%" stop-color="{P["cloud_lit2"]}"/>
+    <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{P["sun_hi"]}"/>
+      <stop offset="55%" stop-color="#C13AC4"/>
+      <stop offset="100%" stop-color="{P["sun_lo"]}"/>
     </linearGradient>
-    <linearGradient id="cloudShade" x1="0" y1="0" x2="0.2" y2="1">
-      <stop offset="0%" stop-color="{P["cloud_shade"]}"/>
-      <stop offset="100%" stop-color="{P["cloud_shade2"]}"/>
+    <linearGradient id="horizonGlow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{P["horizon"]}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{P["horizon"]}" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="{P["horizon"]}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="goldText" x1="0" y1="0" x2="0.5" y2="1">
-      <stop offset="0%" stop-color="{P["gold_bright"]}"/>
-      <stop offset="55%" stop-color="{P["gold"]}"/>
-      <stop offset="100%" stop-color="{P["amber"]}"/>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{P["cyan"]}" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="{P["cyan"]}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0.6">
-      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="70%" stop-color="#FFF6DF" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="1"/>
+    <linearGradient id="sweepBar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{P["cyan"]}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{P["cyan_pale"]}" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="{P["cyan"]}" stop-opacity="0"/>
     </linearGradient>
-    <linearGradient id="bandFade" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{P["band"]}" stop-opacity="0"/>
-      <stop offset="55%" stop-color="{P["band"]}" stop-opacity="0.92"/>
-      <stop offset="100%" stop-color="{P["band"]}" stop-opacity="1"/>
-    </linearGradient>
-    <linearGradient id="horizonHaze" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{P["sky_horizon"]}" stop-opacity="0.22"/>
-      <stop offset="60%" stop-color="{P["sky_horizon"]}" stop-opacity="0.10"/>
-      <stop offset="100%" stop-color="{P["sky_horizon"]}" stop-opacity="0"/>
-    </linearGradient>
-    <radialGradient id="sunGlow" cx="0.62" cy="0.66" r="0.42">
-      <stop offset="0%" stop-color="{P["cloud_lit"]}" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="{P["cloud_lit"]}" stop-opacity="0"/>
+    <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
+      <stop offset="55%" stop-color="{P["void"]}" stop-opacity="0"/>
+      <stop offset="100%" stop-color="{P["void"]}" stop-opacity="0.85"/>
     </radialGradient>
-    <radialGradient id="textScrim" cx="0.26" cy="0.44" r="0.55">
-      <stop offset="0%" stop-color="{P["bg_darkest"]}" stop-opacity="0.55"/>
-      <stop offset="40%" stop-color="{P["bg_darkest"]}" stop-opacity="0.36"/>
-      <stop offset="72%" stop-color="{P["bg_darkest"]}" stop-opacity="0.15"/>
-      <stop offset="88%" stop-color="{P["bg_darkest"]}" stop-opacity="0.05"/>
-      <stop offset="100%" stop-color="{P["bg_darkest"]}" stop-opacity="0"/>
-    </radialGradient>
-    <filter id="cloudSoft" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="1.7"/>
+    <!-- Scanlines as a tiled pattern: two rects, not 150 elements. -->
+    <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
+      <rect width="4" height="2" fill="{P["scan"]}" opacity="0.55"/>
+    </pattern>
+    <clipPath id="aboveHorizon"><rect x="0" y="0" width="{W}" height="188"/></clipPath>
+    <filter id="grain" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" seed="7"/>
+      <feColorMatrix type="saturate" values="0"/>
     </filter>
-    <filter id="scrimBlur" x="-15%" y="-60%" width="130%" height="220%">
-      <feGaussianBlur stdDeviation="7"/>
-    </filter>
-    <filter id="textGlow" x="-25%" y="-25%" width="150%" height="150%">
+    <filter id="bloom" x="-30%" y="-30%" width="160%" height="160%">
       <feGaussianBlur stdDeviation="5"/>
     </filter>
   </defs>
 
-  <!-- Sky -->
-  <rect width="{W}" height="{H}" fill="url(#sky)"/>
-  <g>
-    {_generate_stars_svg(26, W, 110)}
-  </g>
-  <rect width="{W}" height="{H}" fill="url(#sunGlow)"/>
+  <rect width="{W}" height="{H}" fill="url(#voidGrad)"/>
+  <g>{_starfield(48, W, 186)}</g>
 
-  <!-- A meteor crosses every 12s -->
-  <g transform="translate(430,4)">
-    <g class="shoot">
-      <line x1="0" y1="0" x2="96" y2="58" stroke="url(#trail)" stroke-width="1.7"
-            stroke-linecap="round"/>
-      <circle cx="96" cy="58" r="1.9" fill="#FFFDF4"/>
+  <!-- Horizon: disc, glow line, floor -->
+  <g class="hum">
+    <ellipse cx="578" cy="188" rx="250" ry="48" fill="{P["sun_lo"]}" opacity="0.16" filter="url(#bloom)"/>
+    {_sun()}
+  </g>
+  <rect x="0" y="187" width="{W}" height="1.6" fill="url(#horizonGlow)"/>
+  <g class="flick">
+    {_grid_floor(W)}
+  </g>
+
+  <!-- Projector beam rising from the floor behind the type -->
+  <path d="M120 300 L300 150 H560 L740 300 Z" fill="url(#beam)" opacity="0.5"/>
+
+  <!-- The projection -->
+  <g class="flick">
+    <g class="slice">
+      <text x="34" y="86" font-size="11.5" letter-spacing="4.2" fill="{P["cyan"]}"
+            font-family="{MONO}" class="fade">&gt; HI THERE,</text>
     </g>
+    <g class="jitter">
+      {_glitch_text(f"I&#39;M {name}", 34, 136, 44, "800", SANS, P["holo_white"], "rise", 0.1)}
+    </g>
+    <rect x="34" y="150" width="300" height="2" fill="{P["magenta"]}" opacity="0.9"
+          class="grow"{_d(0.55)}/>
+    <text x="34" y="176" font-size="11" letter-spacing="0.5" fill="{P["text_primary"]}"
+          font-family="{MONO}" class="rise"{_d(0.4)}>{subtitle}</text>
   </g>
 
-  <!-- Clouds -->
-  <g>
-    {_generate_clouds_svg()}
-  </g>
-
-  <!-- Ridgelines, town, treeline -->
-  <g>
-    {_generate_mountains_svg(W)}
-  </g>
-  <g>
-    {_generate_town_svg(W)}
-  </g>
-  <rect x="0" y="196" width="{W}" height="48" fill="url(#horizonHaze)"/>
-  <g>
-    {_generate_treeline_svg(W)}
-  </g>
-
-  <!-- Scrim: keeps the headline legible against the bright horizon.
-       Soft-edged on every side so it reads as vignetting, not a panel. -->
-  <ellipse cx="250" cy="130" rx="360" ry="118" fill="url(#textScrim)"/>
-  {sub_scrim}
-
-  <!-- Foliage frame -->
-  <g>
-    {_generate_foliage_svg(W)}
-  </g>
-
-  <!-- Headline -->
-  <text x="46" y="96" font-size="22" fill="{P["text_bright"]}" font-family="{SANS}"
-        class="fade">Hi there,</text>
-  <g class="fade"{_d(0.95)}>
-    <text x="46" y="150" font-size="46" font-weight="800" fill="{P["gold"]}" opacity="0.45"
-          font-family="{SANS}" filter="url(#textGlow)" class="glow"
-          >I&#39;m<tspan dx="14">{name}</tspan></text>
-  </g>
-  <text x="46" y="150" font-size="46" font-weight="800" font-family="{SANS}">
-    <tspan fill="url(#goldText)">{_letters("I'm", 0.12)}</tspan><tspan
-        dx="14" fill="{P["headline_mint"]}">{_letters(name_raw, 0.30)}</tspan></text>
-  <!-- A horizontal line has a zero-height bounding box, so an
-       objectBoundingBox gradient on it degenerates and the stroke vanishes;
-       this rule is painted flat. -->
-  <line x1="46" y1="166" x2="{46 + head_w:.0f}" y2="166" stroke="{P["gold"]}"
-        stroke-width="2.5" stroke-linecap="round" opacity="0.85"{_drawn(head_w, 0.75)}/>
-  <text x="46" y="192" font-size="15" fill="{P["text_bright"]}" font-family="{SANS}"
-        class="rise"{_d(0.5)}>{subtitle}</text>
-
-  <!-- Handwritten margin note -->
+  <!-- Readout column -->
   {side_svg}
 
-  <!-- Dark band the interest tags sit on -->
-  <rect x="0" y="{BAND_Y - 16}" width="{W}" height="{H - BAND_Y + 16}" fill="url(#bandFade)"/>
+  <!-- Base band and terminal chips -->
+  <rect x="0" y="{H - 52}" width="{W}" height="52" fill="{P["band"]}" opacity="0.82"/>
+  <rect x="0" y="{H - 52}" width="{W}" height="1" fill="{P["cyan"]}" opacity="0.35"/>
   {tags_svg}
+
+  <!-- Overlays: scanlines, travelling band, grain, vignette, frame -->
+  <rect width="{W}" height="{H}" fill="url(#scanlines)" opacity="0.5"/>
+  <g class="scanfall">
+    <rect width="{W}" height="90" fill="{P["cyan"]}" opacity="0.035"/>
+  </g>
+  <g class="sweep"><rect width="{W}" height="2.5" fill="url(#sweepBar)"/></g>
+  <rect width="{W}" height="{H}" filter="url(#grain)" opacity="0.1"/>
+  <rect width="{W}" height="{H}" fill="url(#vignette)"/>
+  {_hud_frame(W, H)}
 </svg>'''
 
 # ============================================================
@@ -1324,16 +1210,14 @@ def generate_about_svg(config):
     start_x = (W - (4 * card_w + 3 * gap)) / 2
     H = card_h + 30
 
-    accents = [P["emerald"], P["teal"], P["gold"], P["lime"]]
+    accents = [P["cyan"], P["cyan_soft"], P["magenta"], P["cyan_pale"]]
 
     def card_frame(x, idx, body):
         accent = accents[idx % len(accents)]
         return f'''
       <g transform="translate({x:.1f},10)">
         <g class="rise"{_d(0.08 * idx)}>
-          <rect width="{card_w}" height="{card_h}" rx="12"
-                fill="{P["bg_card"]}" stroke="{P["border"]}" stroke-width="0.9"
-                {_drawn(2 * (card_w + card_h), 0.12 + 0.08 * idx)}/>
+          {_holo_frame(0, 0, card_w, card_h, P["panel"], P["edge"], 0.9, 0.12 + 0.08 * idx)}
           <g class="breathe" style="animation-duration:{6.5 + idx * 0.7}s;
              animation-delay:{1.4 + idx * 0.35}s"><rect x="14" y="0" width="{card_w - 28}"
              height="2" rx="1" fill="{accent}" class="grow"{_d(0.3 + 0.08 * idx)}/></g>
@@ -1355,8 +1239,9 @@ def generate_about_svg(config):
                           f'font-family="{SANS}" class="fade"{_d(0.45 + 0.08*idx + 0.06*i)}>'
                           f'{safe_text(fit_text(item, card_w - 42, 12.5))}</text>')
             return (f'<g transform="translate(20,26)">{icon}</g>'
-                    f'<text x="46" y="39" font-size="14.5" font-weight="700" fill="{accent}" '
-                    f'font-family="{SANS}">{safe_text(fit_text(title, card_w - 66, 14.5, bold=True))}</text>'
+                    f'<text x="46" y="38" font-size="12.5" font-weight="700" letter-spacing="1.6" '
+                    f'fill="{accent}" font-family="{MONO}">'
+                    f'{safe_text(fit_text(str(title).upper(), card_w - 62, 12.5, bold=True, mono=True))}</text>'
                     f'{lines}')
 
         cards_svg += card_frame(start_x + idx * (card_w + gap), idx, body)
@@ -1402,17 +1287,20 @@ def generate_about_svg(config):
 
 def _section_header(icon_name, title, note, w=840, accent=None):
     """Icon + title on the left, a muted note on the right, over a hairline."""
-    accent = accent or P["emerald"]
+    accent = accent or P["cyan"]
     note_svg = ""
     if note:
-        note_svg = (f'<text x="{w - 25}" y="26" text-anchor="end" font-size="10.5" '
-                    f'fill="{P["text_muted"]}" font-family="{SANS}" class="fade"{_d(0.35)}>'
-                    f'{note}</text>')
-    return (f'<g transform="translate(25,10)">{ui_icon(icon_name, 17, accent)}</g>'
-            f'<text x="49" y="27" font-size="17" font-weight="700" fill="{P["text_bright"]}" '
-            f'font-family="{SANS}" class="fade">{safe_text(title)}</text>'
+        note_svg = (f'<text x="{w - 25}" y="26" text-anchor="end" font-size="9.5" '
+                    f'letter-spacing="0.8" fill="{P["text_muted"]}" font-family="{MONO}" '
+                    f'class="fade"{_d(0.35)}>{str(note).upper()}</text>')
+    label = safe_text(str(title).upper())
+    return (f'<g transform="translate(25,10)">{ui_icon(icon_name, 16, accent)}</g>'
+            f'<text x="47" y="26" font-size="13.5" font-weight="700" letter-spacing="2.4" '
+            f'fill="{accent}" font-family="{MONO}" opacity="0.55">//</text>'
+            f'<text x="72" y="26" font-size="13.5" font-weight="700" letter-spacing="2.4" '
+            f'fill="{P["text_bright"]}" font-family="{MONO}" class="fade">{label}</text>'
             f'{note_svg}'
-            + _rule(25, 38.5, w - 25, P["border"], 0.15))
+            + _rule(25, 38.5, w - 25, P["edge"], 0.15))
 
 # ============================================================
 # SVG GENERATION — Tech Stack
@@ -1445,11 +1333,10 @@ def generate_tech_svg(tech_stack):
         tiles += f'''
       <g transform="translate({x:.1f},{y})">
         <g class="fade"{_d(0.06 + i * 0.03)}>
-          <rect width="{tile_w}" height="{tile_h}" rx="12" fill="{P["bg_card"]}"
-                stroke="{P["border"]}" stroke-width="0.8"/>
+          {_holo_frame(0, 0, tile_w, tile_h, P["panel"], P["edge"], 0.8, None, 8)}
           <g transform="translate({(tile_w - 30) / 2},15)">{tech_icon(tech["name"], 30, color, tech["icon"])}</g>
-          <text x="{tile_w / 2}" y="66" text-anchor="middle" font-size="9.5"
-                fill="{P["text_secondary"]}" font-family="{SANS}">{label}</text>
+          <text x="{tile_w / 2}" y="66" text-anchor="middle" font-size="8.5"
+                letter-spacing="0.4" fill="{P["text_secondary"]}" font-family="{MONO}">{label}</text>
         </g>
       </g>'''
 
@@ -1457,7 +1344,7 @@ def generate_tech_svg(tech_stack):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
   <rect width="{W}" height="{H}" fill="transparent"/>
-  {_section_header("code", "Tech Stack", note, W, P["teal"])}
+  {_section_header("code", "Tech Stack", note, W, P["cyan_soft"])}
   {tiles}
 </svg>'''
 
@@ -1489,9 +1376,10 @@ def generate_stats_svg(user_data, stats):
         y = 107 + i * 22        # starts below the divider at y=90 — no overlap
         rows_svg += f'''
       <g>
-        <text x="{L_X + 20}" y="{y}" font-size="12.5" fill="{P["text_secondary"]}"
-              font-family="{SANS}" class="fade"{_d(0.3 + i * 0.09)}>{label}</text>
-        {_count_up(value, L_X + L_W - 20, y, 12.5, P["gold"], anchor="end",
+        <text x="{L_X + 20}" y="{y}" font-size="11" letter-spacing="0.8"
+              fill="{P["text_secondary"]}" font-family="{MONO}"
+              class="fade"{_d(0.3 + i * 0.09)}>{str(label).upper()}</text>
+        {_count_up(value, L_X + L_W - 20, y, 12.5, P["magenta"], anchor="end",
                    delay=0.34 + i * 0.09)}
       </g>'''
 
@@ -1505,7 +1393,7 @@ def generate_stats_svg(user_data, stats):
         y = 106 + i * 22
         width = max(5, bar_max * count / max_count)
         pct = 100.0 * count / total_repos_with_lang
-        color = TECH_DB.get(lang, {}).get("color", P["emerald"])
+        color = TECH_DB.get(lang, {}).get("color", P["cyan"])
         clips_svg += (f'<clipPath id="barClip{i}"><rect x="{bar_x}" y="{y - 9}" '
                       f'width="{width:.1f}" height="11" rx="5.5"/></clipPath>')
         lang_svg += f'''
@@ -1545,8 +1433,8 @@ def generate_stats_svg(user_data, stats):
   {ANIM_CSS}
   <defs>
     <linearGradient id="panelEdge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{P["border_glow"]}" stop-opacity="0.8"/>
-      <stop offset="100%" stop-color="{P["border"]}" stop-opacity="0.35"/>
+      <stop offset="0%" stop-color="{P["edge_glow"]}" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="{P["edge"]}" stop-opacity="0.35"/>
     </linearGradient>
     <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
@@ -1556,27 +1444,23 @@ def generate_stats_svg(user_data, stats):
     {clips_svg}
   </defs>
   <rect width="{W}" height="{H}" fill="transparent"/>
-  {_section_header("graph", "GitHub Stats", composition, W, P["emerald"])}
+  {_section_header("graph", "GitHub Stats", composition, W, P["cyan"])}
 
   <g class="rise"{_d(0.12)}>
-    <rect x="{L_X}" y="{C_Y}" width="{L_W}" height="{C_H}" rx="12"
-          fill="{P["bg_card"]}" stroke="url(#panelEdge)" stroke-width="0.9"
-          {_drawn(2 * (L_W + C_H), 0.18)}/>
+    {_holo_frame(L_X, C_Y, L_W, C_H, P["panel"], "url(#panelEdge)", 0.9, 0.18)}
     <text x="{L_X + 20}" y="{C_Y + 27}" font-size="14" font-weight="700"
           fill="{P["text_bright"]}" font-family="{SANS}">{username}</text>
-    <rect x="{L_X + 15}" y="{C_Y + 40}" width="{L_W - 30}" height="1" fill="{P["border"]}"/>
+    <rect x="{L_X + 15}" y="{C_Y + 40}" width="{L_W - 30}" height="1" fill="{P["edge"]}"/>
     {rows_svg}
   </g>
 
   <g class="rise"{_d(0.2)}>
-    <rect x="{R_X}" y="{C_Y}" width="{R_W}" height="{C_H}" rx="12"
-          fill="{P["bg_card"]}" stroke="url(#panelEdge)" stroke-width="0.9"
-          {_drawn(2 * (R_W + C_H), 0.26)}/>
+    {_holo_frame(R_X, C_Y, R_W, C_H, P["panel"], "url(#panelEdge)", 0.9, 0.26)}
     <text x="{R_X + 20}" y="{C_Y + 27}" font-size="14" font-weight="700"
-          fill="{P["emerald"]}" font-family="{SANS}">Most Used Languages</text>
+          fill="{P["cyan"]}" font-family="{SANS}">Most Used Languages</text>
     <text x="{R_X + R_W - 20}" y="{C_Y + 27}" text-anchor="end" font-size="10"
           fill="{P["text_dim"]}" font-family="{SANS}">share of repos by primary language</text>
-    <rect x="{R_X + 15}" y="{C_Y + 40}" width="{R_W - 30}" height="1" fill="{P["border"]}"/>
+    <rect x="{R_X + 15}" y="{C_Y + 40}" width="{R_W - 30}" height="1" fill="{P["edge"]}"/>
     {lang_svg}
   </g>
 </svg>'''
@@ -1640,21 +1524,19 @@ def generate_identity_svg(user_data, config, stats):
   {ANIM_CSS}
   <defs>
     <linearGradient id="idPanel" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{P["bg_card"]}"/>
-      <stop offset="100%" stop-color="{P["bg_surface"]}"/>
+      <stop offset="0%" stop-color="{P["panel"]}"/>
+      <stop offset="100%" stop-color="{P["surface"]}"/>
     </linearGradient>
     <linearGradient id="idEdge" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="{P["border_glow"]}" stop-opacity="0.85"/>
-      <stop offset="100%" stop-color="{P["border"]}" stop-opacity="0.3"/>
+      <stop offset="0%" stop-color="{P["edge_glow"]}" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="{P["edge"]}" stop-opacity="0.3"/>
     </linearGradient>
   </defs>
   <rect width="{W}" height="{H}" fill="transparent"/>
   <g class="rise">
-    <rect x="25" y="8" width="{W - 50}" height="{H - 22}" rx="14"
-          fill="url(#idPanel)" stroke="url(#idEdge)" stroke-width="0.9"
-          {_drawn(2 * (W - 50 + H - 22), 0.15)}/>
+    {_holo_frame(25, 8, W - 50, H - 22, "url(#idPanel)", "url(#idEdge)", 0.9, 0.15, 13)}
     <g class="breathe" style="animation-duration:7s"><rect x="25" y="8" width="4"
-          height="{H - 22}" rx="2" fill="{P["gold"]}" opacity="0.9"/></g>
+          height="{H - 22}" rx="2" fill="{P["magenta"]}" opacity="0.9"/></g>
     <text x="50" y="46" font-size="23" font-weight="700" fill="{P["text_bright"]}"
           font-family="{SANS}">{name}<tspan dx="10" font-size="13" font-weight="400"
           fill="{P["text_muted"]}">{handle}</tspan></text>
@@ -1711,7 +1593,7 @@ def generate_social_svg(key, label):
     W, H = 15 + text_w + 42, 34
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W:.0f} {H}" width="{W:.0f}" height="{H}">
   <rect x="0.5" y="0.5" width="{W - 1:.0f}" height="{H - 1}" rx="{(H - 1) / 2}"
-        fill="{P["pill"]}" stroke="{P["border_glow"]}" stroke-width="1"/>
+        fill="{P["pill"]}" stroke="{P["edge_glow"]}" stroke-width="1"/>
   <g transform="translate(15,9.5)">{icon}</g>
   <text x="38" y="22" font-size="12" fill="{P["text_primary"]}"
         font-family="{SANS}">{safe_text(label)}</text>
@@ -1799,14 +1681,14 @@ def generate_activity_svg(contribution_data):
     # padding the row out would be advertising an absence.
     candidates = [
         ("git-commit", contribution_data.get("totalCommitContributions", 0),
-         "Commits", P["emerald"]),
+         "Commits", P["cyan"]),
         ("git-pull-request", contribution_data.get("totalPullRequestContributions", 0),
-         "Pull requests", P["teal"]),
+         "Pull requests", P["cyan_soft"]),
         ("issue-opened", contribution_data.get("totalIssueContributions", 0),
-         "Issues opened", P["sky"]),
-        ("flame", current, "Day streak", P["gold"]),
-        ("git-branch", longest, "Longest streak", P["lime"]),
-        ("calendar", active, "Active days", P["amber"]),
+         "Issues opened", P["blue"]),
+        ("flame", current, "Day streak", P["magenta"]),
+        ("git-branch", longest, "Longest streak", P["cyan_pale"]),
+        ("calendar", active, "Active days", P["violet"]),
     ]
     tiles = [c for c in candidates if c[1]][:4]
     if not tiles:
@@ -1824,13 +1706,12 @@ def generate_activity_svg(contribution_data):
         tiles_svg += f'''
       <g transform="translate({x:.1f},52)">
         <g class="rise"{_d(0.08 * i)}>
-          <rect width="{tile_w:.1f}" height="76" rx="12" fill="{P["bg_card"]}"
-                stroke="{P["border"]}" stroke-width="0.9"
-                {_drawn(2 * (tile_w + 76), 0.14 + 0.08 * i)}/>
+          {_holo_frame(0, 0, tile_w, 76, P["panel"], P["edge"], 0.9, 0.14 + 0.08 * i)}
           <g transform="translate(20,22)">{ui_icon(icon, 16, accent)}</g>
           {_count_up(value, 20, 62, 24, P["text_bright"], delay=0.3 + 0.08 * i)}
-          <text x="{tile_w - 18:.1f}" y="34" text-anchor="end" font-size="11.5"
-                fill="{P["text_secondary"]}" font-family="{SANS}">{label}</text>
+          <text x="{tile_w - 18:.1f}" y="34" text-anchor="end" font-size="9.5"
+                letter-spacing="1" fill="{P["text_secondary"]}" font-family="{MONO}"
+                >{str(label).upper()}</text>
         </g>
       </g>'''
 
@@ -1841,7 +1722,7 @@ def generate_activity_svg(contribution_data):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
   <rect width="{W}" height="{H}" fill="transparent"/>
-  {_section_header("zap", "Activity", "rolling 12 months", W, P["gold"])}
+  {_section_header("zap", "Activity", "rolling 12 months", W, P["magenta"])}
   {tiles_svg}
   <text x="{W / 2}" y="145" text-anchor="middle" font-size="11.5" fill="{P["text_muted"]}"
         font-family="{SANS}" class="fade"{_d(0.4)}>{summary}</text>
@@ -1953,12 +1834,12 @@ def generate_contribution_svg(contribution_data):
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
   <rect width="{W}" height="{H}" fill="transparent"/>
-  <g transform="translate(25,9)">{ui_icon("calendar", 17, P["lime"])}</g>
+  <g transform="translate(25,9)">{ui_icon("calendar", 17, P["cyan_pale"])}</g>
   <text x="49" y="25" font-size="15" font-weight="700" fill="{P["text_bright"]}"
         font-family="{SANS}" class="fade">{total} contributions in the last year</text>
   <text x="{W - 25}" y="25" text-anchor="end" font-size="10.5" fill="{P["text_muted"]}"
         font-family="{SANS}" class="fade">public activity, rolling 12 months</text>
-  {_rule(25, 36.5, W - 25, P["border"], 0.2)}
+  {_rule(25, 36.5, W - 25, P["edge"], 0.2)}
   {months_svg}
   {day_labels_svg}
   {cells_svg}
@@ -2032,10 +1913,11 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
 
     # One accent for the whole set: six differently-tinted cards read as a
     # colour swatch, not a collection.
-    accent = P["emerald"]
+    accent = P["cyan"]
 
     badge_w = max(44, text_width(badge, 9) + 18)
-    name = safe_text(fit_text(raw_name, W - PAD * 2 - badge_w - 10, 15, bold=True))
+    name = safe_text(fit_text(raw_name, W - PAD * 2 - badge_w - 10, 13,
+                              bold=True, mono=True))
 
     # Two description lines instead of one truncated line — GitHub blurbs are
     # usually longer than a single 380px row can hold.
@@ -2057,7 +1939,7 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
     # Stars / forks share the language row, right-aligned — no dead band when
     # a repo has no topics.
     counts_svg = (
-        _star_icon(W - 108, LANG_Y - 7, P["gold"]) +
+        _star_icon(W - 108, LANG_Y - 7, P["magenta"]) +
         f'<text x="{W - 92}" y="{LANG_Y + 4}" font-size="11" fill="{P["text_secondary"]}" '
         f'font-family="{SANS}">{stars}</text>' +
         _fork_icon(W - 60, LANG_Y - 7, P["text_muted"]) +
@@ -2074,7 +1956,7 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
         topics_svg += (
             f'<g class="fade"{_d(0.4 + i * 0.08)}>'
             f'<rect x="{tx:.1f}" y="{TOPIC_Y}" width="{tw:.1f}" height="19" rx="9.5" '
-            f'fill="{P["pill"]}" stroke="{P["border"]}" stroke-width="0.5"/>'
+            f'fill="{P["pill"]}" stroke="{P["edge"]}" stroke-width="0.5"/>'
             f'<text x="{tx + tw / 2:.1f}" y="{TOPIC_Y + 13}" text-anchor="middle" font-size="9" '
             f'fill="{P["text_muted"]}" font-family="{SANS}">{safe_text(label)}</text></g>')
         tx += tw + 5
@@ -2084,7 +1966,7 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
   <defs>
     <linearGradient id="cardEdge{index}" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0.55"/>
-      <stop offset="100%" stop-color="{P["border"]}" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="{P["edge"]}" stop-opacity="0.25"/>
     </linearGradient>
     <linearGradient id="cardTop{index}" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0.15"/>
@@ -2093,16 +1975,15 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
     </linearGradient>
   </defs>
   <g class="rise">
-    <rect x="1" y="1" width="{W-2}" height="{H-2}" rx="12"
-          fill="{P["bg_card"]}" stroke="url(#cardEdge{index})" stroke-width="0.9"/>
+    {_holo_frame(1, 1, W - 2, H - 2, P["panel"], f"url(#cardEdge{index})", 0.9, None)}
     <g class="breathe" style="animation-duration:{7 + index * 0.6}s;animation-delay:{0.8 + index * 0.3}s">
       <rect x="1" y="1" width="{W-2}" height="2.5" rx="1.25" fill="url(#cardTop{index})"/>
     </g>
 
-    <text x="{PAD}" y="32" font-size="15" font-weight="700" fill="{P["text_bright"]}"
-          font-family="{SANS}">{name}</text>
+    <text x="{PAD}" y="32" font-size="13" font-weight="700" letter-spacing="0.3"
+          fill="{P["text_bright"]}" font-family="{MONO}">{name}</text>
     <rect x="{W - PAD - badge_w:.1f}" y="17" width="{badge_w:.1f}" height="19" rx="9.5"
-          fill="{P["pill"]}" stroke="{P["border"]}" stroke-width="0.5"/>
+          fill="{P["pill"]}" stroke="{P["edge"]}" stroke-width="0.5"/>
     <text x="{W - PAD - badge_w / 2:.1f}" y="30" text-anchor="middle" font-size="9"
           fill="{P["text_muted"]}" font-family="{SANS}">{safe_text(badge)}</text>
 
@@ -2130,10 +2011,10 @@ def generate_footer_svg(config):
          gradient on one degenerates to nothing. -->
     <linearGradient id="footerLine" gradientUnits="userSpaceOnUse"
                     x1="90" y1="0" x2="{W - 90}" y2="0">
-      <stop offset="0%" stop-color="{P["emerald"]}" stop-opacity="0"/>
-      <stop offset="35%" stop-color="{P["emerald"]}" stop-opacity="0.55"/>
-      <stop offset="65%" stop-color="{P["gold"]}" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="{P["gold"]}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{P["cyan"]}" stop-opacity="0"/>
+      <stop offset="35%" stop-color="{P["cyan"]}" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="{P["magenta"]}" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="{P["magenta"]}" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="{W}" height="{H}" fill="transparent"/>
@@ -2141,10 +2022,10 @@ def generate_footer_svg(config):
     <line x1="90" y1="14.5" x2="{W - 90}" y2="14.5" stroke="url(#footerLine)"
           stroke-width="1.4"{_drawn(W - 180, 0.15)}/>
   </g>
-  <g transform="translate({W/2 - 90},32)">{ui_icon("heart", 16, P["lime"])}</g>
+  <g transform="translate({W/2 - 90},32)">{ui_icon("heart", 16, P["cyan_pale"])}</g>
   <text x="{W/2 + 10}" y="45" text-anchor="middle" font-size="15" font-weight="700"
         fill="{P["text_bright"]}" font-family="{SANS}" class="rise">Thanks for visiting</text>
-  <text x="{W/2}" y="70" text-anchor="middle" font-size="13" fill="{P["emerald"]}"
+  <text x="{W/2}" y="70" text-anchor="middle" font-size="13" fill="{P["cyan"]}"
         font-family="{SANS}" class="rise"{_d(0.12)}>{message}</text>
   <text x="{W/2}" y="92" text-anchor="middle" font-size="10.5" font-style="italic"
         fill="{P["text_muted"]}" font-family="{HAND}" class="fade"{_d(0.3)}>

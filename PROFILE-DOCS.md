@@ -506,26 +506,64 @@ the repository name matches the username exactly.
 
 ## 17. Design system
 
-Forest dusk: deep green ground, warm gold headline, emerald and teal accents.
+Retro hologram: a cyan projection standing in a near-black void, with
+magenta as its chroma error.
 
 | Token | Colour | Usage |
 |---|---|---|
-| Sky | `#071A22` → `#1B3A2E` | Hero gradient, top to horizon |
-| Background | `#050D0A` | Darkest ground, city silhouette |
-| Card surface | `#0D211A` | Card and panel fills |
-| Border | `#1E4034` (glow `#2F6B52`) | Outlines, pill edges |
-| Gold | `#E9C97E` | Headline, stat values, warm accent |
-| Emerald | `#34D399` | Primary accent |
-| Teal | `#2DD4BF` | Secondary accent |
-| Lime | `#86EFAC` | Leaf glyphs, tertiary accent |
-| Contribution heat | `#102A20` → `#22C55E` → `#FDE68A` | Calendar levels 0–4 |
-| Text bright | `#EAF7F0` | Headings and values |
-| Text secondary | `#93B3A6` | Labels |
-| Text muted | `#6C8C7E` | Captions |
+| Void | `#04060F` | The ground everything is projected onto |
+| Panel | `#090E1C` | Panel and card fills |
+| Edge | `#1C3350` (glow `#22D3EE`) | Chamfered outlines, chip edges |
+| Cyan | `#22D3EE` | The carrier: accents, rules, headers |
+| Magenta | `#FF2E88` | Chroma error, values, the headline underline |
+| Violet | `#A855F7` | Horizon disc base, tertiary accent |
+| Holo white | `#E8FEFF` | The headline itself |
+| Contribution heat | `#121D33` → `#22D3EE` → `#FF2E88` | Calendar levels 0–4 |
+| Text bright / secondary / muted | `#DFF7FF` / `#7AA6C2` / `#587F99` | Type |
+
+Palette keys are named for what they *are* — `cyan`, `magenta`, `void` — not
+for a role they once filled. The previous theme reached the point where a key
+called `accent_purple` held green and `gold` held a mint, which made every
+colour question a lookup. Renaming came before re-valuing.
+
+**Three rules hold the look together.** Panels are chamfered, never rounded:
+`_holo_frame()` cuts the top-left and bottom-right corners so a panel reads
+as apparatus rather than as a UI card. Labels, numbers, headers and repo
+names are monospace and upper-case; body copy and personal names stay proportional,
+because a mono paragraph is a wall. Section headers are prefixed `//` in
+cyan, so every band opens like a comment in a terminal.
+
+**Glitch, and its budget.** `flick` dips the projection, `slice` shoves a
+band sideways, `jitter` nudges a pixel, `chroma` drifts the cyan and magenta
+copies of the headline apart. Each returns to the clean, untransformed state,
+so the static render is the sound one. All of them fire about twice inside a
+5–7s cycle: far below the three-flashes-per-second ceiling for
+photosensitivity (WCAG 2.3.1), and no keyframe flashes the whole frame to
+high contrast. Keep it that way when adding more.
+
+The chroma copies are duplicated `<text>` elements, not `<use>` clones —
+`validate_svg` bans `<use>` and every `href`, so the usual RGB-split trick
+would fail the run rather than render. Noise is `feTurbulence` for the same
+reason: `<image>` is banned, and a filter costs no bytes. Turbulence
+repaints every frame, so it lives in the hero alone and never in the nine
+panels below it.
 
 Brand marks in the tech grid keep their own brand colours; anything without a
 drawn mark falls back to a tinted monogram tile, so adding a language to
 `TECH_DB` never leaves a hole in the grid.
+
+### Restoring the forest-dusk design
+
+The generator *is* the design — the daily Action rebuilds every asset from
+it, so swapping assets alone would be undone within a day. The previous
+theme is kept whole on the remote:
+
+```bash
+git checkout design/forest-dusk-2026-12 -- scripts/ assets/icons/ PROFILE-DOCS.md
+python scripts/update-profile.py
+```
+
+Branch `backup/forest-dusk` points at the same commit.
 
 The palette is deliberately dark-only. GitHub renders README images
 identically in both themes, and a light-theme variant would double every
