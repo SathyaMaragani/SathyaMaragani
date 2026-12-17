@@ -506,20 +506,24 @@ the repository name matches the username exactly.
 
 ## 17. Design system
 
-Retro hologram: a cyan projection standing in a near-black void, with
-magenta as its chroma error.
+Green phosphor: a monochrome CRT. One gun, burning at different
+intensities — there is no second hue anywhere in the design.
 
 | Token | Colour | Usage |
 |---|---|---|
-| Void | `#04060F` | The ground everything is projected onto |
-| Panel | `#090E1C` | Panel and card fills |
-| Edge | `#1C3350` (glow `#22D3EE`) | Chamfered outlines, chip edges |
-| Cyan | `#22D3EE` | The carrier: accents, rules, headers |
-| Magenta | `#FF2E88` | Chroma error, values, the headline underline |
-| Violet | `#A855F7` | Horizon disc base, tertiary accent |
-| Holo white | `#E8FEFF` | The headline itself |
-| Contribution heat | `#121D33` → `#22D3EE` → `#FF2E88` | Calendar levels 0–4 |
-| Text bright / secondary / muted | `#DFF7FF` / `#7AA6C2` / `#587F99` | Type |
+| Void | `#010A06` | Unlit glass, the ground everything is projected onto |
+| Panel | `#04140C` | Panel and card fills |
+| Edge | `#10402A` (glow `#00FF9C`) | Chamfered outlines, chip edges |
+| Phosphor | `#00FF9C` | The beam: accents, rules, headers |
+| Phosphor pale / deep | `#BFFFE0` / `#0A8F55` | Full burn, and decay |
+| Ghost | `#B6FF4A` | Misregistration: the warm chroma copy |
+| Phosphor white | `#E4FFF1` | The headline itself |
+| Contribution heat | `#0A1F14` → `#00FF9C` → `#DFFF7A` | Calendar levels 0–4 |
+| Text bright / secondary / muted | `#D8FFE9` / `#69AE88` / `#4C8467` | Type |
+
+**Chroma error on a monochrome tube** is a misregistered beam, not a second
+colour, so the headline's two offset copies are a warmer and a cooler green
+rather than the cyan/magenta split a colour display would show.
 
 Palette keys are named for what they *are* — `cyan`, `magenta`, `void` — not
 for a role they once filled. The previous theme reached the point where a key
@@ -548,9 +552,15 @@ reason: `<image>` is banned, and a filter costs no bytes. Turbulence
 repaints every frame, so it lives in the hero alone and never in the nine
 panels below it.
 
-Brand marks in the tech grid keep their own brand colours; anything without a
-drawn mark falls back to a tinted monogram tile, so adding a language to
-`TECH_DB` never leaves a hole in the grid.
+**Brand marks are re-lit, not flattened.** A monochrome tube has one gun, so
+`phosphor()` keeps each brand colour's *luminance* and re-lights it in green:
+JavaScript's yellow still burns brighter than C#'s dark teal, and the grid
+stays readable as a set of distinct marks. Flattening them all to one green
+would have made it a row of identical smudges. Identity never rests on hue
+here — every mark is labelled underneath. Multi-colour Devicon originals
+carry their own fills, so they go through the `phosGun` filter instead of
+being tinted. Anything without a drawn mark still falls back to a monogram
+tile, so adding a language to `TECH_DB` never leaves a hole.
 
 ### Restoring the forest-dusk design
 

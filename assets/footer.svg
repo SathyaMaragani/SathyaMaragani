@@ -40,8 +40,15 @@
     @keyframes sweep{0%,72%{opacity:0;transform:translateY(0)}74%{opacity:.55}80%{opacity:0;transform:translateY(300px)}100%{opacity:0;transform:translateY(300px)}}
   </style>
   <defs>
+    <filter id="phosGun" x="-5%" y="-5%" width="110%" height="110%">
+      <feColorMatrix type="saturate" values="0"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.02
+                                           0.9 0.9 0.9 0 0.18
+                                           0.35 0.35 0.35 0 0.08
+                                           0 0 0 1 0"/>
+    </filter>
     <pattern id="scanP" width="3" height="3" patternUnits="userSpaceOnUse">
-      <rect width="3" height="1.1" fill="#9EE8FF" opacity="0.07"/>
+      <rect width="3" height="1.1" fill="#8CFFC4" opacity="0.07"/>
     </pattern>
   </defs>
   <defs>
@@ -49,10 +56,10 @@
          gradient on one degenerates to nothing. -->
     <linearGradient id="footerLine" gradientUnits="userSpaceOnUse"
                     x1="90" y1="0" x2="750" y2="0">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
-      <stop offset="35%" stop-color="#22D3EE" stop-opacity="0.55"/>
-      <stop offset="65%" stop-color="#FF2E88" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="#FF2E88" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#00FF9C" stop-opacity="0"/>
+      <stop offset="35%" stop-color="#00FF9C" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#B6FF4A" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="#B6FF4A" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="840" height="104" fill="transparent"/>
@@ -60,13 +67,13 @@
     <line x1="90" y1="14.5" x2="750" y2="14.5" stroke="url(#footerLine)"
           stroke-width="1.4" stroke-dasharray="660" stroke-dashoffset="0" class="draw" style="--len:660;animation-delay:0.15s"/>
   </g>
-  <g transform="translate(330.0,32)"><g transform="scale(0.6667)" fill="#A5F3FC"><path d="m12 20.703.343.667a.748.748 0 0 1-.686 0l-.003-.002-.007-.003-.025-.013a31.138 31.138 0 0 1-5.233-3.576C3.8 15.573 1 12.332 1 8.514v-.001C1 5.053 3.829 2.5 6.736 2.5 9.03 2.5 10.881 3.726 12 5.605 13.12 3.726 14.97 2.5 17.264 2.5 20.17 2.5 23 5.052 23 8.514c0 3.818-2.801 7.06-5.389 9.262a31.148 31.148 0 0 1-5.233 3.576l-.025.013-.007.003-.002.001ZM6.736 4C4.657 4 2.5 5.88 2.5 8.514c0 3.107 2.324 5.96 4.861 8.12a29.655 29.655 0 0 0 4.566 3.175l.073.041.073-.04c.271-.153.661-.38 1.13-.674.94-.588 2.19-1.441 3.436-2.502 2.537-2.16 4.861-5.013 4.861-8.12C21.5 5.88 19.343 4 17.264 4c-2.106 0-3.801 1.389-4.553 3.643a.751.751 0 0 1-1.422 0C10.537 5.389 8.841 4 6.736 4Z"/></g></g>
+  <g transform="translate(330.0,32)"><g transform="scale(0.6667)" fill="#BFFFE0"><path d="m12 20.703.343.667a.748.748 0 0 1-.686 0l-.003-.002-.007-.003-.025-.013a31.138 31.138 0 0 1-5.233-3.576C3.8 15.573 1 12.332 1 8.514v-.001C1 5.053 3.829 2.5 6.736 2.5 9.03 2.5 10.881 3.726 12 5.605 13.12 3.726 14.97 2.5 17.264 2.5 20.17 2.5 23 5.052 23 8.514c0 3.818-2.801 7.06-5.389 9.262a31.148 31.148 0 0 1-5.233 3.576l-.025.013-.007.003-.002.001ZM6.736 4C4.657 4 2.5 5.88 2.5 8.514c0 3.107 2.324 5.96 4.861 8.12a29.655 29.655 0 0 0 4.566 3.175l.073.041.073-.04c.271-.153.661-.38 1.13-.674.94-.588 2.19-1.441 3.436-2.502 2.537-2.16 4.861-5.013 4.861-8.12C21.5 5.88 19.343 4 17.264 4c-2.106 0-3.801 1.389-4.553 3.643a.751.751 0 0 1-1.422 0C10.537 5.389 8.841 4 6.736 4Z"/></g></g>
   <text x="430.0" y="45" text-anchor="middle" font-size="15" font-weight="700"
-        fill="#DFF7FF" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" letter-spacing="2.2"
+        fill="#D8FFE9" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" letter-spacing="2.2"
         class="rise">THANKS FOR VISITING</text>
-  <text x="420.0" y="70" text-anchor="middle" font-size="13" fill="#22D3EE"
+  <text x="420.0" y="70" text-anchor="middle" font-size="13" fill="#00FF9C"
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" class="rise" style="animation-delay:0.12s">Let&apos;s build something incredible together.</text>
   <text x="420.0" y="92" text-anchor="middle" font-size="10.5" font-style="italic"
-        fill="#587F99" font-family="Segoe Script,Bradley Hand,Brush Script MT,Snell Roundhand,cursive" class="fade" style="animation-delay:0.30s">
+        fill="#4C8467" font-family="Segoe Script,Bradley Hand,Brush Script MT,Snell Roundhand,cursive" class="fade" style="animation-delay:0.30s">
     &quot;Discipline today, freedom tomorrow.&quot;</text>
 </svg>

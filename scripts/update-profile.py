@@ -82,47 +82,50 @@ TOPIC_MAX_PX = 90
 # ============================================================
 
 P = {
-    # Ground — the void a projection hangs in, not a page background
-    "void":           "#04060F",
-    "panel":          "#090E1C",
-    "surface":        "#070B16",
-    "pill":           "#0C1324",
-    "track":          "#101829",
-    "edge":           "#1C3350",
-    "edge_glow":      "#22D3EE",
-    "band":           "#05080F",
-    "pill_hero":      "#091120",
-    "pill_edge":      "#22D3EE",
-    # Projector beam — cyan is the carrier, magenta the chroma error
-    "cyan":           "#22D3EE",
-    "cyan_soft":      "#67E8F9",
-    "cyan_pale":      "#A5F3FC",
-    "blue":           "#38BDF8",
-    "magenta":        "#FF2E88",
-    "magenta_soft":   "#FF8FC7",
-    "violet":         "#A855F7",
+    # Ground — the unlit glass of a monochrome tube
+    "void":           "#010A06",
+    "panel":          "#04140C",
+    "surface":        "#030E08",
+    "pill":           "#061A10",
+    "track":          "#082115",
+    "edge":           "#10402A",
+    "edge_glow":      "#00FF9C",
+    "band":           "#010805",
+    "pill_hero":      "#05170E",
+    "pill_edge":      "#00FF9C",
+    # One phosphor, burning at different intensities
+    "phos":           "#00FF9C",
+    "phos_soft":      "#35D68A",
+    "phos_pale":      "#BFFFE0",
+    "phos_deep":      "#0A8F55",
+    "phos_cool":      "#00E5C0",
+    # Chroma error on a monochrome tube is a misregistered beam, not a
+    # second hue: the ghosts are a warmer and a cooler green.
+    "ghost":          "#B6FF4A",
+    "ghost_warm":     "#D4FF8A",
     # Hologram scene
-    "grid":           "#1E6E8C",
-    "grid_hot":       "#22D3EE",
-    "sun_hi":         "#FF5FA2",
-    "sun_lo":         "#7C3AED",
-    "horizon":        "#2DD4BF",
-    "star":           "#CFF6FF",
-    "scan":           "#0A1A2A",
-    # Type — phosphor, not ink
-    "holo_white":     "#E8FEFF",
-    "text_bright":    "#DFF7FF",
-    "text_primary":   "#A5D4E6",
-    "text_secondary": "#7AA6C2",
-    "text_muted":     "#587F99",
-    "text_dim":       "#3C586E",
-    # Contribution heat — signal strength, dark blue up through hot magenta
-    "contrib_0":      "#121D33",
-    "contrib_1":      "#124B61",
-    "contrib_2":      "#0E7490",
-    "contrib_3":      "#22D3EE",
-    "contrib_4":      "#FF2E88",
+    "grid":           "#0E6B45",
+    "grid_hot":       "#00FF9C",
+    "sun_hi":         "#8CFF6A",
+    "sun_lo":         "#046B3C",
+    "horizon":        "#00FF9C",
+    "star":           "#CFFFE6",
+    "scan":           "#04140C",
+    # Type — phosphor decay, brightest at the front
+    "phos_white":     "#E4FFF1",
+    "text_bright":    "#D8FFE9",
+    "text_primary":   "#8FD9B0",
+    "text_secondary": "#69AE88",
+    "text_muted":     "#4C8467",
+    "text_dim":       "#355F4A",
+    # Contribution heat — beam intensity, dark glass up to full burn
+    "contrib_0":      "#0A1F14",
+    "contrib_1":      "#0E5A34",
+    "contrib_2":      "#12A862",
+    "contrib_3":      "#00FF9C",
+    "contrib_4":      "#DFFF7A",
 }
+
 
 
 # Technology detection: maps language/topic names to display info
@@ -770,8 +773,15 @@ def _drawn(length, delay=0.2):
 
 # Two rects, tiled — not one line element per scan row.
 SCAN_DEFS = """<defs>
+    <filter id="phosGun" x="-5%" y="-5%" width="110%" height="110%">
+      <feColorMatrix type="saturate" values="0"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.02
+                                           0.9 0.9 0.9 0 0.18
+                                           0.35 0.35 0.35 0 0.08
+                                           0 0 0 1 0"/>
+    </filter>
     <pattern id="scanP" width="3" height="3" patternUnits="userSpaceOnUse">
-      <rect width="3" height="1.1" fill="#9EE8FF" opacity="0.07"/>
+      <rect width="3" height="1.1" fill="#8CFFC4" opacity="0.07"/>
     </pattern>
   </defs>"""
 
@@ -931,6 +941,24 @@ def _text_chip(label, size, color):
             f'font-size="{fs:.1f}" font-weight="700" fill="{color}" '
             f'font-family="{MONO}">{safe_text(label)}</text>')
 
+def phosphor(color):
+    """Re-light a colour on the single green gun, preserving its
+    luminance so marks stay distinguishable from one another."""
+    try:
+        h = str(color).lstrip("#")
+        if len(h) == 3:
+            h = "".join(c * 2 for c in h)
+        r, g, b = (int(h[i:i + 2], 16) / 255 for i in (0, 2, 4))
+    except (ValueError, TypeError):
+        return color
+    lum = 0.2126 * r + 0.7152 * g + 0.0722 * b
+    lum = 0.34 + 0.66 * lum                  # keep the dark ones legible
+    # Ramp from deep phosphor to pale burn, through the house green.
+    rr = int(round(lum * lum * 190))
+    gg = int(round(60 + lum * 195))
+    bb = int(round(lum * lum * 150 + 20))
+    return "#" + "".join(f"{min(255, c):02X}" for c in (rr, gg, bb))
+
 def readable(color, floor=0.30):
     """Lift a brand colour that would vanish into the dark card, keeping its
     hue. Lua's navy and the several pure-black marks are invisible otherwise,
@@ -954,12 +982,19 @@ def tech_icon(name, size=32, color=None, fallback_label=""):
     """One technology mark at `size`, or a wordmark chip if none is vendored."""
     icon = TECH_ICONS.get(str(name).strip())
     if not icon:
-        return _text_chip(fallback_label or name, size, readable(color or P["text_secondary"]))
-    return _place(icon, size, readable(icon.get("color") or color or P["text_secondary"]))
+        return _text_chip(fallback_label or name, size,
+                          phosphor(readable(color or P["text_secondary"])))
+    # mono=False marks (Devicon originals) carry their own fills, so they
+    # are re-lit wholesale rather than tinted.
+    tint = phosphor(readable(icon.get("color") or color or P["text_secondary"]))
+    body = _place(icon, size, tint)
+    if not icon.get("mono", True):
+        body = f'<g filter="url(#phosGun)">{body}</g>'
+    return body
 
 def tech_color(name, default):
     """The official brand colour for `name`, when the icon set carries one."""
-    return readable(TECH_ICONS.get(str(name).strip(), {}).get("color") or default)
+    return phosphor(readable(TECH_ICONS.get(str(name).strip(), {}).get("color") or default))
 
 def _star_icon(x, y, color):
     return f'<g transform="translate({x},{y})">{ui_icon("star-fill", 12, color)}</g>'
@@ -1048,9 +1083,9 @@ def _hud_frame(w=840, h=300, m=13):
         sx = 1 if not dx else -1
         sy = 1 if not dy else -1
         out.append(f'<path d="M{x} {y + sy*arm} L{x} {y} L{x + sx*arm} {y}" '
-                   f'fill="none" stroke="{P["cyan"]}" stroke-width="1.4" opacity="0.75"/>')
+                   f'fill="none" stroke="{P["phos"]}" stroke-width="1.4" opacity="0.75"/>')
     out.append(f'<rect x="{m}" y="{m}" width="{w - 2*m}" height="{h - 2*m}" fill="none" '
-               f'stroke="{P["cyan"]}" stroke-width="0.6" opacity="0.18"/>')
+               f'stroke="{P["phos"]}" stroke-width="0.6" opacity="0.18"/>')
     return "\n    ".join(out)
 
 def _glitch_text(text, x, y, size, weight, family, fill, cls="", delay=0.0):
@@ -1067,10 +1102,10 @@ def _glitch_text(text, x, y, size, weight, family, fill, cls="", delay=0.0):
     style = f' style="animation-delay:{delay:.2f}s"' if delay else ""
     return (
         f'<g class="chroma" style="animation-delay:0s">'
-        f'<text {common} fill="{P["cyan"]}" opacity="0.55" transform="translate(-2.2,0)">{text}</text>'
+        f'<text {common} fill="{P["phos"]}" opacity="0.55" transform="translate(-2.2,0)">{text}</text>'
         f'</g>'
         f'<g class="chroma" style="animation-delay:-1.75s">'
-        f'<text {common} fill="{P["magenta"]}" opacity="0.5" transform="translate(2.2,0)">{text}</text>'
+        f'<text {common} fill="{P["ghost"]}" opacity="0.5" transform="translate(2.2,0)">{text}</text>'
         f'</g>'
         f'<text {common} fill="{fill}"{(" class=" + chr(34) + cls + chr(34)) if cls else ""}{style}>{text}</text>')
 
@@ -1098,7 +1133,7 @@ def generate_hero_svg(config):
             f'<path d="M0 4 L4 0 H{tw - 4:.1f} L{tw:.1f} 4 V18 L{tw - 4:.1f} 22 H4 L0 18 Z" '
             f'fill="{P["pill_hero"]}" stroke="{P["pill_edge"]}" stroke-width="0.9" opacity="0.92"/>'
             f'<text x="{tw/2:.1f}" y="14.6" text-anchor="middle" font-size="9.5" '
-            f'letter-spacing="1.1" fill="{P["cyan_pale"]}" font-family="{MONO}">'
+            f'letter-spacing="1.1" fill="{P["phos_pale"]}" font-family="{MONO}">'
             f'{safe_text(label)}</text></g></g>\n    ')
         tag_x += tw + 9
 
@@ -1107,13 +1142,13 @@ def generate_hero_svg(config):
     for i, word in enumerate([str(x) for x in side_text[:5]]):
         side_svg += (
             f'<text x="{W - 34}" y="{96 + i * 23}" text-anchor="end" font-size="11.5" '
-            f'letter-spacing="2.6" fill="{P["cyan_soft"]}" opacity="0.8" '
+            f'letter-spacing="2.6" fill="{P["phos_soft"]}" opacity="0.8" '
             f'font-family="{MONO}" class="rise"{_d(0.7 + i * 0.1)}>'
             f'{safe_text(fit_text(word.upper(), 190, 11.5, mono=True))}</text>\n    ')
     if side_svg:
         side_svg += (f'<line x1="{W - 150}" y1="{96 + len(side_text[:5]) * 23 - 12}" '
                      f'x2="{W - 34}" y2="{96 + len(side_text[:5]) * 23 - 12}" '
-                     f'stroke="{P["magenta"]}" stroke-width="1" opacity="0.6"/>')
+                     f'stroke="{P["ghost"]}" stroke-width="1" opacity="0.6"/>')
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
@@ -1121,12 +1156,12 @@ def generate_hero_svg(config):
   <defs>
     <linearGradient id="voidGrad" x1="0" y1="0" x2="0.15" y2="1">
       <stop offset="0%" stop-color="{P["void"]}"/>
-      <stop offset="55%" stop-color="#0A0A1E"/>
-      <stop offset="100%" stop-color="#120A24"/>
+      <stop offset="55%" stop-color="#03130B"/>
+      <stop offset="100%" stop-color="#05200F"/>
     </linearGradient>
     <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="{P["sun_hi"]}"/>
-      <stop offset="55%" stop-color="#C13AC4"/>
+      <stop offset="55%" stop-color="#1FBF6B"/>
       <stop offset="100%" stop-color="{P["sun_lo"]}"/>
     </linearGradient>
     <linearGradient id="horizonGlow" x1="0" y1="0" x2="1" y2="0">
@@ -1135,13 +1170,13 @@ def generate_hero_svg(config):
       <stop offset="100%" stop-color="{P["horizon"]}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{P["cyan"]}" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="{P["cyan"]}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{P["phos"]}" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="{P["phos"]}" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="sweepBar" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="{P["cyan"]}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="{P["cyan_pale"]}" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="{P["cyan"]}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{P["phos"]}" stop-opacity="0"/>
+      <stop offset="50%" stop-color="{P["phos_pale"]}" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="{P["phos"]}" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
       <stop offset="55%" stop-color="{P["void"]}" stop-opacity="0"/>
@@ -1180,13 +1215,13 @@ def generate_hero_svg(config):
   <!-- The projection -->
   <g class="flick">
     <g class="slice">
-      <text x="34" y="86" font-size="11.5" letter-spacing="4.2" fill="{P["cyan"]}"
+      <text x="34" y="86" font-size="11.5" letter-spacing="4.2" fill="{P["phos"]}"
             font-family="{MONO}" class="fade">&gt; HI THERE,</text>
     </g>
     <g class="jitter">
-      {_glitch_text(f"I&#39;M {name}", 34, 136, 44, "800", SANS, P["holo_white"], "rise", 0.1)}
+      {_glitch_text(f"I&#39;M {name}", 34, 136, 44, "800", SANS, P["phos_white"], "rise", 0.1)}
     </g>
-    <rect x="34" y="150" width="300" height="2" fill="{P["magenta"]}" opacity="0.9"
+    <rect x="34" y="150" width="300" height="2" fill="{P["ghost"]}" opacity="0.9"
           class="grow"{_d(0.55)}/>
     <text x="34" y="176" font-size="11" letter-spacing="0.5" fill="{P["text_primary"]}"
           font-family="{MONO}" class="rise"{_d(0.4)}>{subtitle}</text>
@@ -1197,13 +1232,13 @@ def generate_hero_svg(config):
 
   <!-- Base band and terminal chips -->
   <rect x="0" y="{H - 52}" width="{W}" height="52" fill="{P["band"]}" opacity="0.82"/>
-  <rect x="0" y="{H - 52}" width="{W}" height="1" fill="{P["cyan"]}" opacity="0.35"/>
+  <rect x="0" y="{H - 52}" width="{W}" height="1" fill="{P["phos"]}" opacity="0.35"/>
   {tags_svg}
 
   <!-- Overlays: scanlines, travelling band, grain, vignette, frame -->
   <rect width="{W}" height="{H}" fill="url(#scanlines)" opacity="0.5"/>
   <g class="scanfall">
-    <rect width="{W}" height="90" fill="{P["cyan"]}" opacity="0.035"/>
+    <rect width="{W}" height="90" fill="{P["phos"]}" opacity="0.035"/>
   </g>
   <g class="sweep"><rect width="{W}" height="2.5" fill="url(#sweepBar)"/></g>
   <rect width="{W}" height="{H}" filter="url(#grain)" opacity="0.1"/>
@@ -1226,7 +1261,7 @@ def generate_about_svg(config):
     start_x = (W - (4 * card_w + 3 * gap)) / 2
     H = card_h + 30
 
-    accents = [P["cyan"], P["cyan_soft"], P["magenta"], P["cyan_pale"]]
+    accents = [P["phos"], P["phos_soft"], P["ghost"], P["phos_pale"]]
 
     def card_frame(x, idx, body):
         accent = accents[idx % len(accents)]
@@ -1314,7 +1349,7 @@ def _upper_safe(markup):
 
 def _section_header(icon_name, title, note, w=840, accent=None):
     """Icon + title on the left, a muted note on the right, over a hairline."""
-    accent = accent or P["cyan"]
+    accent = accent or P["phos"]
     note_svg = ""
     if note:
         note_svg = (f'<text x="{w - 25}" y="26" text-anchor="end" font-size="9.5" '
@@ -1372,7 +1407,7 @@ def generate_tech_svg(tech_stack):
   {ANIM_CSS}
   {SCAN_DEFS}
   <rect width="{W}" height="{H}" fill="transparent"/>
-  {_section_header("code", "Tech Stack", note, W, P["cyan_soft"])}
+  {_section_header("code", "Tech Stack", note, W, P["phos_soft"])}
   {tiles}
 </svg>'''
 
@@ -1407,7 +1442,7 @@ def generate_stats_svg(user_data, stats):
         <text x="{L_X + 20}" y="{y}" font-size="11" letter-spacing="0.8"
               fill="{P["text_secondary"]}" font-family="{MONO}"
               class="fade"{_d(0.3 + i * 0.09)}>{str(label).upper()}</text>
-        {_count_up(value, L_X + L_W - 20, y, 12.5, P["magenta"], anchor="end",
+        {_count_up(value, L_X + L_W - 20, y, 12.5, P["ghost"], anchor="end",
                    delay=0.34 + i * 0.09)}
       </g>'''
 
@@ -1421,7 +1456,7 @@ def generate_stats_svg(user_data, stats):
         y = 106 + i * 22
         width = max(5, bar_max * count / max_count)
         pct = 100.0 * count / total_repos_with_lang
-        color = TECH_DB.get(lang, {}).get("color", P["cyan"])
+        color = phosphor(TECH_DB.get(lang, {}).get("color", P["phos"]))
         clips_svg += (f'<clipPath id="barClip{i}"><rect x="{bar_x}" y="{y - 9}" '
                       f'width="{width:.1f}" height="11" rx="5.5"/></clipPath>')
         lang_svg += f'''
@@ -1473,7 +1508,7 @@ def generate_stats_svg(user_data, stats):
     {clips_svg}
   </defs>
   <rect width="{W}" height="{H}" fill="transparent"/>
-  {_section_header("graph", "GitHub Stats", composition, W, P["cyan"])}
+  {_section_header("graph", "GitHub Stats", composition, W, P["phos"])}
 
   <g class="rise"{_d(0.12)}>
     {_holo_frame(L_X, C_Y, L_W, C_H, P["panel"], "url(#panelEdge)", 0.9, 0.18)}
@@ -1486,7 +1521,7 @@ def generate_stats_svg(user_data, stats):
   <g class="rise"{_d(0.2)}>
     {_holo_frame(R_X, C_Y, R_W, C_H, P["panel"], "url(#panelEdge)", 0.9, 0.26)}
     <text x="{R_X + 20}" y="{C_Y + 27}" font-size="14" font-weight="700"
-          fill="{P["cyan"]}" font-family="{MONO}" letter-spacing="1.6">MOST USED LANGUAGES</text>
+          fill="{P["phos"]}" font-family="{MONO}" letter-spacing="1.6">MOST USED LANGUAGES</text>
     <text x="{R_X + R_W - 20}" y="{C_Y + 27}" text-anchor="end" font-size="10"
           fill="{P["text_dim"]}" font-family="{SANS}">share of repos by primary language</text>
     <rect x="{R_X + 15}" y="{C_Y + 40}" width="{R_W - 30}" height="1" fill="{P["edge"]}"/>
@@ -1566,7 +1601,7 @@ def generate_identity_svg(user_data, config, stats):
   <g class="rise">
     {_holo_frame(25, 8, W - 50, H - 22, "url(#idPanel)", "url(#idEdge)", 0.9, 0.15, 13)}
     <g class="breathe" style="animation-duration:7s"><rect x="25" y="8" width="4"
-          height="{H - 22}" rx="2" fill="{P["magenta"]}" opacity="0.9"/></g>
+          height="{H - 22}" rx="2" fill="{P["ghost"]}" opacity="0.9"/></g>
     <text x="50" y="46" font-size="23" font-weight="700" fill="{P["text_bright"]}"
           font-family="{SANS}">{name}<tspan dx="10" font-size="13" font-weight="400"
           fill="{P["text_muted"]}">{handle}</tspan></text>
@@ -1711,14 +1746,14 @@ def generate_activity_svg(contribution_data):
     # padding the row out would be advertising an absence.
     candidates = [
         ("git-commit", contribution_data.get("totalCommitContributions", 0),
-         "Commits", P["cyan"]),
+         "Commits", P["phos"]),
         ("git-pull-request", contribution_data.get("totalPullRequestContributions", 0),
-         "Pull requests", P["cyan_soft"]),
+         "Pull requests", P["phos_soft"]),
         ("issue-opened", contribution_data.get("totalIssueContributions", 0),
-         "Issues opened", P["blue"]),
-        ("flame", current, "Day streak", P["magenta"]),
-        ("git-branch", longest, "Longest streak", P["cyan_pale"]),
-        ("calendar", active, "Active days", P["violet"]),
+         "Issues opened", P["phos_cool"]),
+        ("flame", current, "Day streak", P["ghost"]),
+        ("git-branch", longest, "Longest streak", P["phos_pale"]),
+        ("calendar", active, "Active days", P["phos_deep"]),
     ]
     tiles = [c for c in candidates if c[1]][:4]
     if not tiles:
@@ -1753,7 +1788,7 @@ def generate_activity_svg(contribution_data):
   {ANIM_CSS}
   {SCAN_DEFS}
   <rect width="{W}" height="{H}" fill="transparent"/>
-  {_section_header("zap", "Activity", "rolling 12 months", W, P["magenta"])}
+  {_section_header("zap", "Activity", "rolling 12 months", W, P["ghost"])}
   {tiles_svg}
   <text x="{W / 2}" y="145" text-anchor="middle" font-size="11.5" fill="{P["text_muted"]}"
         font-family="{SANS}" class="fade"{_d(0.4)}>{summary}</text>
@@ -1866,7 +1901,7 @@ def generate_contribution_svg(contribution_data):
   {ANIM_CSS}
   {SCAN_DEFS}
   <rect width="{W}" height="{H}" fill="transparent"/>
-  <g transform="translate(25,9)">{ui_icon("calendar", 17, P["cyan_pale"])}</g>
+  <g transform="translate(25,9)">{ui_icon("calendar", 17, P["phos_pale"])}</g>
   <text x="49" y="25" font-size="15" font-weight="700" fill="{P["text_bright"]}"
         font-family="{MONO}" letter-spacing="1.6" class="fade">{total} CONTRIBUTIONS / 12 MO</text>
   <text x="{W - 25}" y="25" text-anchor="end" font-size="10.5" fill="{P["text_muted"]}"
@@ -1945,7 +1980,7 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
 
     # One accent for the whole set: six differently-tinted cards read as a
     # colour swatch, not a collection.
-    accent = P["cyan"]
+    accent = P["phos"]
 
     badge_w = max(44, text_width(badge, 9) + 18)
     # 0.3px of letter-spacing per glyph is invisible to fit_text, so the
@@ -1962,7 +1997,7 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
         f'font-family="{SANS}" class="fade"{_d(0.2 + i * 0.07)}>{safe_text(line)}</text>'
         for i, line in enumerate(desc_lines))
 
-    lang_color = TECH_DB.get(lang, {}).get("color", P["text_muted"])
+    lang_color = phosphor(TECH_DB.get(lang, {}).get("color", P["text_muted"]))
     lang_display = safe_text(fit_text(lang, 150, 11))
     lang_svg = ""
     if lang:
@@ -1974,7 +2009,7 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
     # Stars / forks share the language row, right-aligned — no dead band when
     # a repo has no topics.
     counts_svg = (
-        _star_icon(W - 108, LANG_Y - 7, P["magenta"]) +
+        _star_icon(W - 108, LANG_Y - 7, P["ghost"]) +
         f'<text x="{W - 92}" y="{LANG_Y + 4}" font-size="11" fill="{P["text_secondary"]}" '
         f'font-family="{SANS}">{stars}</text>' +
         _fork_icon(W - 60, LANG_Y - 7, P["text_muted"]) +
@@ -2048,10 +2083,10 @@ def generate_footer_svg(config):
          gradient on one degenerates to nothing. -->
     <linearGradient id="footerLine" gradientUnits="userSpaceOnUse"
                     x1="90" y1="0" x2="{W - 90}" y2="0">
-      <stop offset="0%" stop-color="{P["cyan"]}" stop-opacity="0"/>
-      <stop offset="35%" stop-color="{P["cyan"]}" stop-opacity="0.55"/>
-      <stop offset="65%" stop-color="{P["magenta"]}" stop-opacity="0.5"/>
-      <stop offset="100%" stop-color="{P["magenta"]}" stop-opacity="0"/>
+      <stop offset="0%" stop-color="{P["phos"]}" stop-opacity="0"/>
+      <stop offset="35%" stop-color="{P["phos"]}" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="{P["ghost"]}" stop-opacity="0.5"/>
+      <stop offset="100%" stop-color="{P["ghost"]}" stop-opacity="0"/>
     </linearGradient>
   </defs>
   <rect width="{W}" height="{H}" fill="transparent"/>
@@ -2059,11 +2094,11 @@ def generate_footer_svg(config):
     <line x1="90" y1="14.5" x2="{W - 90}" y2="14.5" stroke="url(#footerLine)"
           stroke-width="1.4"{_drawn(W - 180, 0.15)}/>
   </g>
-  <g transform="translate({W/2 - 90},32)">{ui_icon("heart", 16, P["cyan_pale"])}</g>
+  <g transform="translate({W/2 - 90},32)">{ui_icon("heart", 16, P["phos_pale"])}</g>
   <text x="{W/2 + 10}" y="45" text-anchor="middle" font-size="15" font-weight="700"
         fill="{P["text_bright"]}" font-family="{MONO}" letter-spacing="2.2"
         class="rise">THANKS FOR VISITING</text>
-  <text x="{W/2}" y="70" text-anchor="middle" font-size="13" fill="{P["cyan"]}"
+  <text x="{W/2}" y="70" text-anchor="middle" font-size="13" fill="{P["phos"]}"
         font-family="{SANS}" class="rise"{_d(0.12)}>{message}</text>
   <text x="{W/2}" y="92" text-anchor="middle" font-size="10.5" font-style="italic"
         fill="{P["text_muted"]}" font-family="{HAND}" class="fade"{_d(0.3)}>

@@ -40,42 +40,49 @@
     @keyframes sweep{0%,72%{opacity:0;transform:translateY(0)}74%{opacity:.55}80%{opacity:0;transform:translateY(300px)}100%{opacity:0;transform:translateY(300px)}}
   </style>
   <defs>
+    <filter id="phosGun" x="-5%" y="-5%" width="110%" height="110%">
+      <feColorMatrix type="saturate" values="0"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.02
+                                           0.9 0.9 0.9 0 0.18
+                                           0.35 0.35 0.35 0 0.08
+                                           0 0 0 1 0"/>
+    </filter>
     <pattern id="scanP" width="3" height="3" patternUnits="userSpaceOnUse">
-      <rect width="3" height="1.1" fill="#9EE8FF" opacity="0.07"/>
+      <rect width="3" height="1.1" fill="#8CFFC4" opacity="0.07"/>
     </pattern>
   </defs>
   <defs>
     <linearGradient id="voidGrad" x1="0" y1="0" x2="0.15" y2="1">
-      <stop offset="0%" stop-color="#04060F"/>
-      <stop offset="55%" stop-color="#0A0A1E"/>
-      <stop offset="100%" stop-color="#120A24"/>
+      <stop offset="0%" stop-color="#010A06"/>
+      <stop offset="55%" stop-color="#03130B"/>
+      <stop offset="100%" stop-color="#05200F"/>
     </linearGradient>
     <linearGradient id="sunGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#FF5FA2"/>
-      <stop offset="55%" stop-color="#C13AC4"/>
-      <stop offset="100%" stop-color="#7C3AED"/>
+      <stop offset="0%" stop-color="#8CFF6A"/>
+      <stop offset="55%" stop-color="#1FBF6B"/>
+      <stop offset="100%" stop-color="#046B3C"/>
     </linearGradient>
     <linearGradient id="horizonGlow" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.9"/>
-      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#00FF9C" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#00FF9C" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#00FF9C" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.16"/>
-      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#00FF9C" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#00FF9C" stop-opacity="0"/>
     </linearGradient>
     <linearGradient id="sweepBar" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#A5F3FC" stop-opacity="0.7"/>
-      <stop offset="100%" stop-color="#22D3EE" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#00FF9C" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#BFFFE0" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#00FF9C" stop-opacity="0"/>
     </linearGradient>
     <radialGradient id="vignette" cx="0.5" cy="0.5" r="0.75">
-      <stop offset="55%" stop-color="#04060F" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#04060F" stop-opacity="0.85"/>
+      <stop offset="55%" stop-color="#010A06" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#010A06" stop-opacity="0.85"/>
     </radialGradient>
     <!-- Scanlines as a tiled pattern: two rects, not 150 elements. -->
     <pattern id="scanlines" width="4" height="4" patternUnits="userSpaceOnUse">
-      <rect width="4" height="2" fill="#0A1A2A" opacity="0.55"/>
+      <rect width="4" height="2" fill="#04140C" opacity="0.55"/>
     </pattern>
     <clipPath id="aboveHorizon"><rect x="0" y="0" width="840" height="188"/></clipPath>
     <filter id="grain" x="0" y="0" width="100%" height="100%">
@@ -88,97 +95,97 @@
   </defs>
 
   <rect width="840" height="300" fill="url(#voidGrad)"/>
-  <g><circle cx="654" cy="32" r="0.37" fill="#CFF6FF" fill-opacity="0.34" class="twinkle" style="animation-duration:3.5s;animation-delay:4.4s"/>
-    <circle cx="692" cy="143" r="0.42" fill="#CFF6FF" fill-opacity="0.42" class="twinkle" style="animation-duration:2.6s;animation-delay:1.3s"/>
-    <circle cx="517" cy="158" r="0.37" fill="#CFF6FF" fill-opacity="0.29" class="twinkle" style="animation-duration:5.4s;animation-delay:3.3s"/>
-    <circle cx="225" cy="118" r="0.82" fill="#CFF6FF" fill-opacity="0.64" class="twinkle" style="animation-duration:2.5s;animation-delay:4.8s"/>
-    <circle cx="714" cy="112" r="0.62" fill="#CFF6FF" fill-opacity="0.27" class="twinkle" style="animation-duration:6.8s;animation-delay:2.0s"/>
-    <circle cx="94" cy="101" r="0.43" fill="#CFF6FF" fill-opacity="0.66" class="twinkle" style="animation-duration:5.2s;animation-delay:4.8s"/>
-    <circle cx="747" cy="121" r="0.78" fill="#CFF6FF" fill-opacity="0.73" class="twinkle" style="animation-duration:4.2s;animation-delay:3.3s"/>
-    <circle cx="643" cy="162" r="1.06" fill="#CFF6FF" fill-opacity="0.39" class="twinkle" style="animation-duration:3.4s;animation-delay:0.4s"/>
-    <circle cx="677" cy="62" r="0.97" fill="#CFF6FF" fill-opacity="0.74" class="twinkle" style="animation-duration:6.3s;animation-delay:5.2s"/>
-    <circle cx="389" cy="75" r="0.71" fill="#CFF6FF" fill-opacity="0.66" class="twinkle" style="animation-duration:3.2s;animation-delay:2.1s"/>
-    <circle cx="686" cy="72" r="0.91" fill="#CFF6FF" fill-opacity="0.57" class="twinkle" style="animation-duration:2.8s;animation-delay:3.8s"/>
-    <circle cx="546" cy="66" r="0.48" fill="#CFF6FF" fill-opacity="0.4" class="twinkle" style="animation-duration:7.0s;animation-delay:3.8s"/>
-    <circle cx="570" cy="60" r="0.9" fill="#CFF6FF" fill-opacity="0.66" class="twinkle" style="animation-duration:6.0s;animation-delay:1.4s"/>
-    <circle cx="32" cy="84" r="0.67" fill="#CFF6FF" fill-opacity="0.22" class="twinkle" style="animation-duration:6.6s;animation-delay:3.4s"/>
-    <circle cx="735" cy="84" r="0.52" fill="#CFF6FF" fill-opacity="0.46" class="twinkle" style="animation-duration:6.5s;animation-delay:3.9s"/>
-    <circle cx="146" cy="71" r="0.46" fill="#CFF6FF" fill-opacity="0.6" class="twinkle" style="animation-duration:4.9s;animation-delay:4.5s"/>
-    <circle cx="438" cy="153" r="0.67" fill="#CFF6FF" fill-opacity="0.31" class="twinkle" style="animation-duration:7.0s;animation-delay:3.1s"/>
-    <circle cx="93" cy="16" r="1.04" fill="#CFF6FF" fill-opacity="0.27" class="twinkle" style="animation-duration:3.2s;animation-delay:4.1s"/>
-    <circle cx="610" cy="20" r="0.66" fill="#CFF6FF" fill-opacity="0.52" class="twinkle" style="animation-duration:4.6s;animation-delay:1.5s"/>
-    <circle cx="566" cy="6" r="0.89" fill="#CFF6FF" fill-opacity="0.25" class="twinkle" style="animation-duration:6.5s;animation-delay:4.5s"/>
-    <circle cx="787" cy="168" r="0.62" fill="#CFF6FF" fill-opacity="0.35" class="twinkle" style="animation-duration:3.2s;animation-delay:0.0s"/>
-    <circle cx="739" cy="71" r="1.13" fill="#CFF6FF" fill-opacity="0.61" class="twinkle" style="animation-duration:4.8s;animation-delay:0.6s"/>
-    <circle cx="640" cy="80" r="1.02" fill="#CFF6FF" fill-opacity="0.47" class="twinkle" style="animation-duration:3.4s;animation-delay:2.2s"/>
-    <circle cx="165" cy="142" r="1.11" fill="#CFF6FF" fill-opacity="0.71" class="twinkle" style="animation-duration:6.6s;animation-delay:3.6s"/>
-    <circle cx="500" cy="8" r="0.44" fill="#CFF6FF" fill-opacity="0.39" class="twinkle" style="animation-duration:6.9s;animation-delay:4.8s"/>
-    <circle cx="245" cy="18" r="0.54" fill="#CFF6FF" fill-opacity="0.5" class="twinkle" style="animation-duration:2.9s;animation-delay:4.4s"/>
-    <circle cx="835" cy="21" r="1.13" fill="#CFF6FF" fill-opacity="0.48" class="twinkle" style="animation-duration:3.1s;animation-delay:4.0s"/>
-    <circle cx="562" cy="46" r="0.56" fill="#CFF6FF" fill-opacity="0.68" class="twinkle" style="animation-duration:4.4s;animation-delay:1.3s"/>
-    <circle cx="552" cy="180" r="0.51" fill="#CFF6FF" fill-opacity="0.36" class="twinkle" style="animation-duration:7.0s;animation-delay:3.9s"/>
-    <circle cx="448" cy="136" r="0.71" fill="#CFF6FF" fill-opacity="0.32" class="twinkle" style="animation-duration:2.8s;animation-delay:0.1s"/>
-    <circle cx="567" cy="62" r="0.82" fill="#CFF6FF" fill-opacity="0.18" class="twinkle" style="animation-duration:5.7s;animation-delay:0.4s"/>
-    <circle cx="69" cy="12" r="1.04" fill="#CFF6FF" fill-opacity="0.22" class="twinkle" style="animation-duration:3.6s;animation-delay:4.0s"/>
-    <circle cx="219" cy="142" r="0.46" fill="#CFF6FF" fill-opacity="0.71" class="twinkle" style="animation-duration:5.1s;animation-delay:2.8s"/>
-    <circle cx="803" cy="125" r="1.0" fill="#CFF6FF" fill-opacity="0.29" class="twinkle" style="animation-duration:2.9s;animation-delay:2.6s"/>
-    <circle cx="433" cy="109" r="0.72" fill="#CFF6FF" fill-opacity="0.6" class="twinkle" style="animation-duration:5.5s;animation-delay:5.9s"/>
-    <circle cx="100" cy="19" r="0.67" fill="#CFF6FF" fill-opacity="0.37" class="twinkle" style="animation-duration:6.4s;animation-delay:1.5s"/>
-    <circle cx="194" cy="141" r="0.71" fill="#CFF6FF" fill-opacity="0.42" class="twinkle" style="animation-duration:3.8s;animation-delay:1.5s"/>
-    <circle cx="77" cy="117" r="1.0" fill="#CFF6FF" fill-opacity="0.67" class="twinkle" style="animation-duration:2.9s;animation-delay:3.9s"/>
-    <circle cx="553" cy="7" r="1.13" fill="#CFF6FF" fill-opacity="0.71" class="twinkle" style="animation-duration:6.3s;animation-delay:1.0s"/>
-    <circle cx="497" cy="127" r="0.52" fill="#CFF6FF" fill-opacity="0.41" class="twinkle" style="animation-duration:2.8s;animation-delay:2.3s"/>
-    <circle cx="399" cy="71" r="1.09" fill="#CFF6FF" fill-opacity="0.63" class="twinkle" style="animation-duration:3.8s;animation-delay:4.2s"/>
-    <circle cx="748" cy="146" r="0.88" fill="#CFF6FF" fill-opacity="0.46" class="twinkle" style="animation-duration:3.4s;animation-delay:1.3s"/>
-    <circle cx="59" cy="152" r="0.94" fill="#CFF6FF" fill-opacity="0.21" class="twinkle" style="animation-duration:3.9s;animation-delay:0.3s"/>
-    <circle cx="488" cy="132" r="1.09" fill="#CFF6FF" fill-opacity="0.48" class="twinkle" style="animation-duration:2.8s;animation-delay:3.0s"/>
-    <circle cx="190" cy="21" r="0.83" fill="#CFF6FF" fill-opacity="0.56" class="twinkle" style="animation-duration:3.6s;animation-delay:0.7s"/>
-    <circle cx="583" cy="67" r="0.81" fill="#CFF6FF" fill-opacity="0.2" class="twinkle" style="animation-duration:2.9s;animation-delay:3.9s"/>
-    <circle cx="578" cy="137" r="0.6" fill="#CFF6FF" fill-opacity="0.33" class="twinkle" style="animation-duration:5.5s;animation-delay:1.9s"/>
-    <circle cx="271" cy="105" r="0.45" fill="#CFF6FF" fill-opacity="0.55" class="twinkle" style="animation-duration:4.6s;animation-delay:5.6s"/></g>
+  <g><circle cx="654" cy="32" r="0.37" fill="#CFFFE6" fill-opacity="0.34" class="twinkle" style="animation-duration:3.5s;animation-delay:4.4s"/>
+    <circle cx="692" cy="143" r="0.42" fill="#CFFFE6" fill-opacity="0.42" class="twinkle" style="animation-duration:2.6s;animation-delay:1.3s"/>
+    <circle cx="517" cy="158" r="0.37" fill="#CFFFE6" fill-opacity="0.29" class="twinkle" style="animation-duration:5.4s;animation-delay:3.3s"/>
+    <circle cx="225" cy="118" r="0.82" fill="#CFFFE6" fill-opacity="0.64" class="twinkle" style="animation-duration:2.5s;animation-delay:4.8s"/>
+    <circle cx="714" cy="112" r="0.62" fill="#CFFFE6" fill-opacity="0.27" class="twinkle" style="animation-duration:6.8s;animation-delay:2.0s"/>
+    <circle cx="94" cy="101" r="0.43" fill="#CFFFE6" fill-opacity="0.66" class="twinkle" style="animation-duration:5.2s;animation-delay:4.8s"/>
+    <circle cx="747" cy="121" r="0.78" fill="#CFFFE6" fill-opacity="0.73" class="twinkle" style="animation-duration:4.2s;animation-delay:3.3s"/>
+    <circle cx="643" cy="162" r="1.06" fill="#CFFFE6" fill-opacity="0.39" class="twinkle" style="animation-duration:3.4s;animation-delay:0.4s"/>
+    <circle cx="677" cy="62" r="0.97" fill="#CFFFE6" fill-opacity="0.74" class="twinkle" style="animation-duration:6.3s;animation-delay:5.2s"/>
+    <circle cx="389" cy="75" r="0.71" fill="#CFFFE6" fill-opacity="0.66" class="twinkle" style="animation-duration:3.2s;animation-delay:2.1s"/>
+    <circle cx="686" cy="72" r="0.91" fill="#CFFFE6" fill-opacity="0.57" class="twinkle" style="animation-duration:2.8s;animation-delay:3.8s"/>
+    <circle cx="546" cy="66" r="0.48" fill="#CFFFE6" fill-opacity="0.4" class="twinkle" style="animation-duration:7.0s;animation-delay:3.8s"/>
+    <circle cx="570" cy="60" r="0.9" fill="#CFFFE6" fill-opacity="0.66" class="twinkle" style="animation-duration:6.0s;animation-delay:1.4s"/>
+    <circle cx="32" cy="84" r="0.67" fill="#CFFFE6" fill-opacity="0.22" class="twinkle" style="animation-duration:6.6s;animation-delay:3.4s"/>
+    <circle cx="735" cy="84" r="0.52" fill="#CFFFE6" fill-opacity="0.46" class="twinkle" style="animation-duration:6.5s;animation-delay:3.9s"/>
+    <circle cx="146" cy="71" r="0.46" fill="#CFFFE6" fill-opacity="0.6" class="twinkle" style="animation-duration:4.9s;animation-delay:4.5s"/>
+    <circle cx="438" cy="153" r="0.67" fill="#CFFFE6" fill-opacity="0.31" class="twinkle" style="animation-duration:7.0s;animation-delay:3.1s"/>
+    <circle cx="93" cy="16" r="1.04" fill="#CFFFE6" fill-opacity="0.27" class="twinkle" style="animation-duration:3.2s;animation-delay:4.1s"/>
+    <circle cx="610" cy="20" r="0.66" fill="#CFFFE6" fill-opacity="0.52" class="twinkle" style="animation-duration:4.6s;animation-delay:1.5s"/>
+    <circle cx="566" cy="6" r="0.89" fill="#CFFFE6" fill-opacity="0.25" class="twinkle" style="animation-duration:6.5s;animation-delay:4.5s"/>
+    <circle cx="787" cy="168" r="0.62" fill="#CFFFE6" fill-opacity="0.35" class="twinkle" style="animation-duration:3.2s;animation-delay:0.0s"/>
+    <circle cx="739" cy="71" r="1.13" fill="#CFFFE6" fill-opacity="0.61" class="twinkle" style="animation-duration:4.8s;animation-delay:0.6s"/>
+    <circle cx="640" cy="80" r="1.02" fill="#CFFFE6" fill-opacity="0.47" class="twinkle" style="animation-duration:3.4s;animation-delay:2.2s"/>
+    <circle cx="165" cy="142" r="1.11" fill="#CFFFE6" fill-opacity="0.71" class="twinkle" style="animation-duration:6.6s;animation-delay:3.6s"/>
+    <circle cx="500" cy="8" r="0.44" fill="#CFFFE6" fill-opacity="0.39" class="twinkle" style="animation-duration:6.9s;animation-delay:4.8s"/>
+    <circle cx="245" cy="18" r="0.54" fill="#CFFFE6" fill-opacity="0.5" class="twinkle" style="animation-duration:2.9s;animation-delay:4.4s"/>
+    <circle cx="835" cy="21" r="1.13" fill="#CFFFE6" fill-opacity="0.48" class="twinkle" style="animation-duration:3.1s;animation-delay:4.0s"/>
+    <circle cx="562" cy="46" r="0.56" fill="#CFFFE6" fill-opacity="0.68" class="twinkle" style="animation-duration:4.4s;animation-delay:1.3s"/>
+    <circle cx="552" cy="180" r="0.51" fill="#CFFFE6" fill-opacity="0.36" class="twinkle" style="animation-duration:7.0s;animation-delay:3.9s"/>
+    <circle cx="448" cy="136" r="0.71" fill="#CFFFE6" fill-opacity="0.32" class="twinkle" style="animation-duration:2.8s;animation-delay:0.1s"/>
+    <circle cx="567" cy="62" r="0.82" fill="#CFFFE6" fill-opacity="0.18" class="twinkle" style="animation-duration:5.7s;animation-delay:0.4s"/>
+    <circle cx="69" cy="12" r="1.04" fill="#CFFFE6" fill-opacity="0.22" class="twinkle" style="animation-duration:3.6s;animation-delay:4.0s"/>
+    <circle cx="219" cy="142" r="0.46" fill="#CFFFE6" fill-opacity="0.71" class="twinkle" style="animation-duration:5.1s;animation-delay:2.8s"/>
+    <circle cx="803" cy="125" r="1.0" fill="#CFFFE6" fill-opacity="0.29" class="twinkle" style="animation-duration:2.9s;animation-delay:2.6s"/>
+    <circle cx="433" cy="109" r="0.72" fill="#CFFFE6" fill-opacity="0.6" class="twinkle" style="animation-duration:5.5s;animation-delay:5.9s"/>
+    <circle cx="100" cy="19" r="0.67" fill="#CFFFE6" fill-opacity="0.37" class="twinkle" style="animation-duration:6.4s;animation-delay:1.5s"/>
+    <circle cx="194" cy="141" r="0.71" fill="#CFFFE6" fill-opacity="0.42" class="twinkle" style="animation-duration:3.8s;animation-delay:1.5s"/>
+    <circle cx="77" cy="117" r="1.0" fill="#CFFFE6" fill-opacity="0.67" class="twinkle" style="animation-duration:2.9s;animation-delay:3.9s"/>
+    <circle cx="553" cy="7" r="1.13" fill="#CFFFE6" fill-opacity="0.71" class="twinkle" style="animation-duration:6.3s;animation-delay:1.0s"/>
+    <circle cx="497" cy="127" r="0.52" fill="#CFFFE6" fill-opacity="0.41" class="twinkle" style="animation-duration:2.8s;animation-delay:2.3s"/>
+    <circle cx="399" cy="71" r="1.09" fill="#CFFFE6" fill-opacity="0.63" class="twinkle" style="animation-duration:3.8s;animation-delay:4.2s"/>
+    <circle cx="748" cy="146" r="0.88" fill="#CFFFE6" fill-opacity="0.46" class="twinkle" style="animation-duration:3.4s;animation-delay:1.3s"/>
+    <circle cx="59" cy="152" r="0.94" fill="#CFFFE6" fill-opacity="0.21" class="twinkle" style="animation-duration:3.9s;animation-delay:0.3s"/>
+    <circle cx="488" cy="132" r="1.09" fill="#CFFFE6" fill-opacity="0.48" class="twinkle" style="animation-duration:2.8s;animation-delay:3.0s"/>
+    <circle cx="190" cy="21" r="0.83" fill="#CFFFE6" fill-opacity="0.56" class="twinkle" style="animation-duration:3.6s;animation-delay:0.7s"/>
+    <circle cx="583" cy="67" r="0.81" fill="#CFFFE6" fill-opacity="0.2" class="twinkle" style="animation-duration:2.9s;animation-delay:3.9s"/>
+    <circle cx="578" cy="137" r="0.6" fill="#CFFFE6" fill-opacity="0.33" class="twinkle" style="animation-duration:5.5s;animation-delay:1.9s"/>
+    <circle cx="271" cy="105" r="0.45" fill="#CFFFE6" fill-opacity="0.55" class="twinkle" style="animation-duration:4.6s;animation-delay:5.6s"/></g>
 
   <!-- Horizon: disc, glow line, floor -->
   <g class="hum">
-    <ellipse cx="578" cy="188" rx="250" ry="48" fill="#7C3AED" opacity="0.16" filter="url(#bloom)"/>
-    <g clip-path="url(#aboveHorizon)"><circle cx="578" cy="168" r="52" fill="url(#sunGrad)"/><rect x="524" y="142.0" width="108" height="2.2" fill="#04060F" opacity="0.92"/><rect x="524" y="151.8" width="108" height="3.0" fill="#04060F" opacity="0.92"/><rect x="524" y="163.2" width="108" height="3.7" fill="#04060F" opacity="0.92"/><rect x="524" y="176.2" width="108" height="4.5" fill="#04060F" opacity="0.92"/><rect x="524" y="190.8" width="108" height="5.2" fill="#04060F" opacity="0.92"/><rect x="524" y="207.0" width="108" height="6.0" fill="#04060F" opacity="0.92"/></g>
+    <ellipse cx="578" cy="188" rx="250" ry="48" fill="#046B3C" opacity="0.16" filter="url(#bloom)"/>
+    <g clip-path="url(#aboveHorizon)"><circle cx="578" cy="168" r="52" fill="url(#sunGrad)"/><rect x="524" y="142.0" width="108" height="2.2" fill="#010A06" opacity="0.92"/><rect x="524" y="151.8" width="108" height="3.0" fill="#010A06" opacity="0.92"/><rect x="524" y="163.2" width="108" height="3.7" fill="#010A06" opacity="0.92"/><rect x="524" y="176.2" width="108" height="4.5" fill="#010A06" opacity="0.92"/><rect x="524" y="190.8" width="108" height="5.2" fill="#010A06" opacity="0.92"/><rect x="524" y="207.0" width="108" height="6.0" fill="#010A06" opacity="0.92"/></g>
   </g>
   <rect x="0" y="187" width="840" height="1.6" fill="url(#horizonGlow)"/>
   <g class="flick">
-    <line x1="0" y1="257.5" x2="840" y2="257.5" stroke="#1E6E8C" stroke-width="1.20" opacity="0.70"/>
-    <line x1="0" y1="256.1" x2="840" y2="256.1" stroke="#1E6E8C" stroke-width="1.18" opacity="0.69"/>
-    <line x1="0" y1="253.6" x2="840" y2="253.6" stroke="#1E6E8C" stroke-width="1.16" opacity="0.67"/>
-    <line x1="0" y1="250.2" x2="840" y2="250.2" stroke="#1E6E8C" stroke-width="1.12" opacity="0.64"/>
-    <line x1="0" y1="245.8" x2="840" y2="245.8" stroke="#1E6E8C" stroke-width="1.08" opacity="0.61"/>
-    <line x1="0" y1="240.5" x2="840" y2="240.5" stroke="#1E6E8C" stroke-width="1.02" opacity="0.57"/>
-    <line x1="0" y1="234.2" x2="840" y2="234.2" stroke="#1E6E8C" stroke-width="0.96" opacity="0.52"/>
-    <line x1="0" y1="226.9" x2="840" y2="226.9" stroke="#1E6E8C" stroke-width="0.89" opacity="0.47"/>
-    <line x1="0" y1="218.6" x2="840" y2="218.6" stroke="#1E6E8C" stroke-width="0.81" opacity="0.41"/>
-    <line x1="0" y1="209.4" x2="840" y2="209.4" stroke="#1E6E8C" stroke-width="0.71" opacity="0.34"/>
-    <line x1="0" y1="199.2" x2="840" y2="199.2" stroke="#1E6E8C" stroke-width="0.61" opacity="0.26"/>
-    <line x1="0" y1="188.0" x2="840" y2="188.0" stroke="#1E6E8C" stroke-width="0.50" opacity="0.18"/>
-    <line x1="420" y1="188" x2="-526" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.13"/>
-    <line x1="420" y1="188" x2="-440" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.16"/>
-    <line x1="420" y1="188" x2="-354" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.19"/>
-    <line x1="420" y1="188" x2="-268" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.21"/>
-    <line x1="420" y1="188" x2="-182" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.24"/>
-    <line x1="420" y1="188" x2="-96" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.26"/>
-    <line x1="420" y1="188" x2="-10" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.29"/>
-    <line x1="420" y1="188" x2="76" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.32"/>
-    <line x1="420" y1="188" x2="162" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.34"/>
-    <line x1="420" y1="188" x2="248" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.37"/>
-    <line x1="420" y1="188" x2="334" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.39"/>
-    <line x1="420" y1="188" x2="420" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.42"/>
-    <line x1="420" y1="188" x2="506" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.39"/>
-    <line x1="420" y1="188" x2="592" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.37"/>
-    <line x1="420" y1="188" x2="678" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.34"/>
-    <line x1="420" y1="188" x2="764" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.32"/>
-    <line x1="420" y1="188" x2="850" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.29"/>
-    <line x1="420" y1="188" x2="936" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.26"/>
-    <line x1="420" y1="188" x2="1022" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.24"/>
-    <line x1="420" y1="188" x2="1108" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.21"/>
-    <line x1="420" y1="188" x2="1194" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.19"/>
-    <line x1="420" y1="188" x2="1280" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.16"/>
-    <line x1="420" y1="188" x2="1366" y2="258" stroke="#1E6E8C" stroke-width="0.7" opacity="0.13"/>
+    <line x1="0" y1="257.5" x2="840" y2="257.5" stroke="#0E6B45" stroke-width="1.20" opacity="0.70"/>
+    <line x1="0" y1="256.1" x2="840" y2="256.1" stroke="#0E6B45" stroke-width="1.18" opacity="0.69"/>
+    <line x1="0" y1="253.6" x2="840" y2="253.6" stroke="#0E6B45" stroke-width="1.16" opacity="0.67"/>
+    <line x1="0" y1="250.2" x2="840" y2="250.2" stroke="#0E6B45" stroke-width="1.12" opacity="0.64"/>
+    <line x1="0" y1="245.8" x2="840" y2="245.8" stroke="#0E6B45" stroke-width="1.08" opacity="0.61"/>
+    <line x1="0" y1="240.5" x2="840" y2="240.5" stroke="#0E6B45" stroke-width="1.02" opacity="0.57"/>
+    <line x1="0" y1="234.2" x2="840" y2="234.2" stroke="#0E6B45" stroke-width="0.96" opacity="0.52"/>
+    <line x1="0" y1="226.9" x2="840" y2="226.9" stroke="#0E6B45" stroke-width="0.89" opacity="0.47"/>
+    <line x1="0" y1="218.6" x2="840" y2="218.6" stroke="#0E6B45" stroke-width="0.81" opacity="0.41"/>
+    <line x1="0" y1="209.4" x2="840" y2="209.4" stroke="#0E6B45" stroke-width="0.71" opacity="0.34"/>
+    <line x1="0" y1="199.2" x2="840" y2="199.2" stroke="#0E6B45" stroke-width="0.61" opacity="0.26"/>
+    <line x1="0" y1="188.0" x2="840" y2="188.0" stroke="#0E6B45" stroke-width="0.50" opacity="0.18"/>
+    <line x1="420" y1="188" x2="-526" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.13"/>
+    <line x1="420" y1="188" x2="-440" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.16"/>
+    <line x1="420" y1="188" x2="-354" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.19"/>
+    <line x1="420" y1="188" x2="-268" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.21"/>
+    <line x1="420" y1="188" x2="-182" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.24"/>
+    <line x1="420" y1="188" x2="-96" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.26"/>
+    <line x1="420" y1="188" x2="-10" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.29"/>
+    <line x1="420" y1="188" x2="76" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.32"/>
+    <line x1="420" y1="188" x2="162" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.34"/>
+    <line x1="420" y1="188" x2="248" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.37"/>
+    <line x1="420" y1="188" x2="334" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.39"/>
+    <line x1="420" y1="188" x2="420" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.42"/>
+    <line x1="420" y1="188" x2="506" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.39"/>
+    <line x1="420" y1="188" x2="592" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.37"/>
+    <line x1="420" y1="188" x2="678" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.34"/>
+    <line x1="420" y1="188" x2="764" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.32"/>
+    <line x1="420" y1="188" x2="850" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.29"/>
+    <line x1="420" y1="188" x2="936" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.26"/>
+    <line x1="420" y1="188" x2="1022" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.24"/>
+    <line x1="420" y1="188" x2="1108" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.21"/>
+    <line x1="420" y1="188" x2="1194" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.19"/>
+    <line x1="420" y1="188" x2="1280" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.16"/>
+    <line x1="420" y1="188" x2="1366" y2="258" stroke="#0E6B45" stroke-width="0.7" opacity="0.13"/>
   </g>
 
   <!-- Projector beam rising from the floor behind the type -->
@@ -187,47 +194,47 @@
   <!-- The projection -->
   <g class="flick">
     <g class="slice">
-      <text x="34" y="86" font-size="11.5" letter-spacing="4.2" fill="#22D3EE"
+      <text x="34" y="86" font-size="11.5" letter-spacing="4.2" fill="#00FF9C"
             font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="fade">&gt; HI THERE,</text>
     </g>
     <g class="jitter">
-      <g class="chroma" style="animation-delay:0s"><text x="34" y="136" font-size="44" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="#22D3EE" opacity="0.55" transform="translate(-2.2,0)">I&#39;M SATHYA</text></g><g class="chroma" style="animation-delay:-1.75s"><text x="34" y="136" font-size="44" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="#FF2E88" opacity="0.5" transform="translate(2.2,0)">I&#39;M SATHYA</text></g><text x="34" y="136" font-size="44" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="#E8FEFF" class="rise" style="animation-delay:0.10s">I&#39;M SATHYA</text>
+      <g class="chroma" style="animation-delay:0s"><text x="34" y="136" font-size="44" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="#00FF9C" opacity="0.55" transform="translate(-2.2,0)">I&#39;M SATHYA</text></g><g class="chroma" style="animation-delay:-1.75s"><text x="34" y="136" font-size="44" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="#B6FF4A" opacity="0.5" transform="translate(2.2,0)">I&#39;M SATHYA</text></g><text x="34" y="136" font-size="44" font-weight="800" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" fill="#E4FFF1" class="rise" style="animation-delay:0.10s">I&#39;M SATHYA</text>
     </g>
-    <rect x="34" y="150" width="300" height="2" fill="#FF2E88" opacity="0.9"
+    <rect x="34" y="150" width="300" height="2" fill="#B6FF4A" opacity="0.9"
           class="grow" style="animation-delay:0.55s"/>
-    <text x="34" y="176" font-size="11" letter-spacing="0.5" fill="#A5D4E6"
+    <text x="34" y="176" font-size="11" letter-spacing="0.5" fill="#8FD9B0"
           font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="rise" style="animation-delay:0.40s">A developer, learner and builder who loves turning ideas into reality.</text>
   </g>
 
   <!-- Readout column -->
-  <text x="806" y="96" text-anchor="end" font-size="11.5" letter-spacing="2.6" fill="#67E8F9" opacity="0.8" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="rise" style="animation-delay:0.70s">SAME</text>
-    <text x="806" y="119" text-anchor="end" font-size="11.5" letter-spacing="2.6" fill="#67E8F9" opacity="0.8" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="rise" style="animation-delay:0.80s">HUMAN</text>
-    <text x="806" y="142" text-anchor="end" font-size="11.5" letter-spacing="2.6" fill="#67E8F9" opacity="0.8" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="rise" style="animation-delay:0.90s">DIFFERENT</text>
-    <text x="806" y="165" text-anchor="end" font-size="11.5" letter-spacing="2.6" fill="#67E8F9" opacity="0.8" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="rise" style="animation-delay:1.00s">MINDSET</text>
-    <line x1="690" y1="176" x2="806" y2="176" stroke="#FF2E88" stroke-width="1" opacity="0.6"/>
+  <text x="806" y="96" text-anchor="end" font-size="11.5" letter-spacing="2.6" fill="#35D68A" opacity="0.8" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="rise" style="animation-delay:0.70s">SAME</text>
+    <text x="806" y="119" text-anchor="end" font-size="11.5" letter-spacing="2.6" fill="#35D68A" opacity="0.8" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="rise" style="animation-delay:0.80s">HUMAN</text>
+    <text x="806" y="142" text-anchor="end" font-size="11.5" letter-spacing="2.6" fill="#35D68A" opacity="0.8" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="rise" style="animation-delay:0.90s">DIFFERENT</text>
+    <text x="806" y="165" text-anchor="end" font-size="11.5" letter-spacing="2.6" fill="#35D68A" opacity="0.8" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" class="rise" style="animation-delay:1.00s">MINDSET</text>
+    <line x1="690" y1="176" x2="806" y2="176" stroke="#B6FF4A" stroke-width="1" opacity="0.6"/>
 
   <!-- Base band and terminal chips -->
-  <rect x="0" y="248" width="840" height="52" fill="#05080F" opacity="0.82"/>
-  <rect x="0" y="248" width="840" height="1" fill="#22D3EE" opacity="0.35"/>
-  <g transform="translate(30.0,264)"><g class="rise" style="animation-delay:0.55s"><path d="M0 4 L4 0 H107.5 L111.5 4 V18 L107.5 22 H4 L0 18 Z" fill="#091120" stroke="#22D3EE" stroke-width="0.9" opacity="0.92"/><text x="55.7" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#A5F3FC" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">WEB DEVELOPMENT</text></g></g>
-    <g transform="translate(150.5,264)"><g class="rise" style="animation-delay:0.63s"><path d="M0 4 L4 0 H61.9 L65.9 4 V18 L61.9 22 H4 L0 18 Z" fill="#091120" stroke="#22D3EE" stroke-width="0.9" opacity="0.92"/><text x="33.0" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#A5F3FC" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">AI / ML</text></g></g>
-    <g transform="translate(225.4,264)"><g class="rise" style="animation-delay:0.71s"><path d="M0 4 L4 0 H61.9 L65.9 4 V18 L61.9 22 H4 L0 18 Z" fill="#091120" stroke="#22D3EE" stroke-width="0.9" opacity="0.92"/><text x="33.0" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#A5F3FC" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">TRADING</text></g></g>
-    <g transform="translate(300.3,264)"><g class="rise" style="animation-delay:0.79s"><path d="M0 4 L4 0 H79.0 L83.0 4 V18 L79.0 22 H4 L0 18 Z" fill="#091120" stroke="#22D3EE" stroke-width="0.9" opacity="0.92"/><text x="41.5" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#A5F3FC" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">FULL-STACK</text></g></g>
-    <g transform="translate(392.3,264)"><g class="rise" style="animation-delay:0.87s"><path d="M0 4 L4 0 H79.0 L83.0 4 V18 L79.0 22 H4 L0 18 Z" fill="#091120" stroke="#22D3EE" stroke-width="0.9" opacity="0.92"/><text x="41.5" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#A5F3FC" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">AUTOMATION</text></g></g>
-    <g transform="translate(484.3,264)"><g class="rise" style="animation-delay:0.95s"><path d="M0 4 L4 0 H84.7 L88.7 4 V18 L84.7 22 H4 L0 18 Z" fill="#091120" stroke="#22D3EE" stroke-width="0.9" opacity="0.92"/><text x="44.3" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#A5F3FC" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">OPEN SOURCE</text></g></g>
+  <rect x="0" y="248" width="840" height="52" fill="#010805" opacity="0.82"/>
+  <rect x="0" y="248" width="840" height="1" fill="#00FF9C" opacity="0.35"/>
+  <g transform="translate(30.0,264)"><g class="rise" style="animation-delay:0.55s"><path d="M0 4 L4 0 H107.5 L111.5 4 V18 L107.5 22 H4 L0 18 Z" fill="#05170E" stroke="#00FF9C" stroke-width="0.9" opacity="0.92"/><text x="55.7" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#BFFFE0" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">WEB DEVELOPMENT</text></g></g>
+    <g transform="translate(150.5,264)"><g class="rise" style="animation-delay:0.63s"><path d="M0 4 L4 0 H61.9 L65.9 4 V18 L61.9 22 H4 L0 18 Z" fill="#05170E" stroke="#00FF9C" stroke-width="0.9" opacity="0.92"/><text x="33.0" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#BFFFE0" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">AI / ML</text></g></g>
+    <g transform="translate(225.4,264)"><g class="rise" style="animation-delay:0.71s"><path d="M0 4 L4 0 H61.9 L65.9 4 V18 L61.9 22 H4 L0 18 Z" fill="#05170E" stroke="#00FF9C" stroke-width="0.9" opacity="0.92"/><text x="33.0" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#BFFFE0" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">TRADING</text></g></g>
+    <g transform="translate(300.3,264)"><g class="rise" style="animation-delay:0.79s"><path d="M0 4 L4 0 H79.0 L83.0 4 V18 L79.0 22 H4 L0 18 Z" fill="#05170E" stroke="#00FF9C" stroke-width="0.9" opacity="0.92"/><text x="41.5" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#BFFFE0" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">FULL-STACK</text></g></g>
+    <g transform="translate(392.3,264)"><g class="rise" style="animation-delay:0.87s"><path d="M0 4 L4 0 H79.0 L83.0 4 V18 L79.0 22 H4 L0 18 Z" fill="#05170E" stroke="#00FF9C" stroke-width="0.9" opacity="0.92"/><text x="41.5" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#BFFFE0" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">AUTOMATION</text></g></g>
+    <g transform="translate(484.3,264)"><g class="rise" style="animation-delay:0.95s"><path d="M0 4 L4 0 H84.7 L88.7 4 V18 L84.7 22 H4 L0 18 Z" fill="#05170E" stroke="#00FF9C" stroke-width="0.9" opacity="0.92"/><text x="44.3" y="14.6" text-anchor="middle" font-size="9.5" letter-spacing="1.1" fill="#BFFFE0" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">OPEN SOURCE</text></g></g>
     
 
   <!-- Overlays: scanlines, travelling band, grain, vignette, frame -->
   <rect width="840" height="300" fill="url(#scanlines)" opacity="0.5"/>
   <g class="scanfall">
-    <rect width="840" height="90" fill="#22D3EE" opacity="0.035"/>
+    <rect width="840" height="90" fill="#00FF9C" opacity="0.035"/>
   </g>
   <g class="sweep"><rect width="840" height="2.5" fill="url(#sweepBar)"/></g>
   <rect width="840" height="300" filter="url(#grain)" opacity="0.1"/>
   <rect width="840" height="300" fill="url(#vignette)"/>
-  <path d="M13 39 L13 13 L39 13" fill="none" stroke="#22D3EE" stroke-width="1.4" opacity="0.75"/>
-    <path d="M827 39 L827 13 L801 13" fill="none" stroke="#22D3EE" stroke-width="1.4" opacity="0.75"/>
-    <path d="M13 261 L13 287 L39 287" fill="none" stroke="#22D3EE" stroke-width="1.4" opacity="0.75"/>
-    <path d="M827 261 L827 287 L801 287" fill="none" stroke="#22D3EE" stroke-width="1.4" opacity="0.75"/>
-    <rect x="13" y="13" width="814" height="274" fill="none" stroke="#22D3EE" stroke-width="0.6" opacity="0.18"/>
+  <path d="M13 39 L13 13 L39 13" fill="none" stroke="#00FF9C" stroke-width="1.4" opacity="0.75"/>
+    <path d="M827 39 L827 13 L801 13" fill="none" stroke="#00FF9C" stroke-width="1.4" opacity="0.75"/>
+    <path d="M13 261 L13 287 L39 287" fill="none" stroke="#00FF9C" stroke-width="1.4" opacity="0.75"/>
+    <path d="M827 261 L827 287 L801 287" fill="none" stroke="#00FF9C" stroke-width="1.4" opacity="0.75"/>
+    <rect x="13" y="13" width="814" height="274" fill="none" stroke="#00FF9C" stroke-width="0.6" opacity="0.18"/>
 </svg>
