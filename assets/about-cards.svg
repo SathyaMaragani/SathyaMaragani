@@ -39,11 +39,16 @@
     @keyframes scanfall{from{transform:translateY(-120px)}to{transform:translateY(340px)}}
     @keyframes sweep{0%,72%{opacity:0;transform:translateY(0)}74%{opacity:.55}80%{opacity:0;transform:translateY(300px)}100%{opacity:0;transform:translateY(300px)}}
   </style>
+  <defs>
+    <pattern id="scanP" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="1.1" fill="#9EE8FF" opacity="0.07"/>
+    </pattern>
+  </defs>
   <rect width="840" height="186" fill="transparent"/>
   
       <g transform="translate(20.5,10)">
         <g class="rise" style="animation-delay:0.00s">
-          <path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="#090E1C" stroke="#1C3350" stroke-width="0.9" stroke-dasharray="679" stroke-dashoffset="0" class="draw" style="--len:679;animation-delay:0.12s"/>
+          <path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="#090E1C"/><path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="url(#scanP)"/><path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="none" stroke="#1C3350" stroke-width="0.9" stroke-dasharray="679" stroke-dashoffset="0" class="draw" style="--len:679;animation-delay:0.12s"/>
           <g class="breathe" style="animation-duration:6.5s;
              animation-delay:1.4s"><rect x="14" y="0" width="162"
              height="2" rx="1" fill="#22D3EE" class="grow" style="animation-delay:0.30s"/></g>
@@ -52,7 +57,7 @@
       </g>
       <g transform="translate(223.5,10)">
         <g class="rise" style="animation-delay:0.08s">
-          <path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="#090E1C" stroke="#1C3350" stroke-width="0.9" stroke-dasharray="679" stroke-dashoffset="0" class="draw" style="--len:679;animation-delay:0.20s"/>
+          <path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="#090E1C"/><path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="url(#scanP)"/><path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="none" stroke="#1C3350" stroke-width="0.9" stroke-dasharray="679" stroke-dashoffset="0" class="draw" style="--len:679;animation-delay:0.20s"/>
           <g class="breathe" style="animation-duration:7.2s;
              animation-delay:1.75s"><rect x="14" y="0" width="162"
              height="2" rx="1" fill="#67E8F9" class="grow" style="animation-delay:0.38s"/></g>
@@ -61,7 +66,7 @@
       </g>
       <g transform="translate(426.5,10)">
         <g class="rise" style="animation-delay:0.16s">
-          <path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="#090E1C" stroke="#1C3350" stroke-width="0.9" stroke-dasharray="679" stroke-dashoffset="0" class="draw" style="--len:679;animation-delay:0.28s"/>
+          <path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="#090E1C"/><path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="url(#scanP)"/><path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="none" stroke="#1C3350" stroke-width="0.9" stroke-dasharray="679" stroke-dashoffset="0" class="draw" style="--len:679;animation-delay:0.28s"/>
           <g class="breathe" style="animation-duration:7.9s;
              animation-delay:2.0999999999999996s"><rect x="14" y="0" width="162"
              height="2" rx="1" fill="#FF2E88" class="grow" style="animation-delay:0.46s"/></g>
@@ -70,7 +75,7 @@
       </g>
       <g transform="translate(629.5,10)">
         <g class="rise" style="animation-delay:0.24s">
-          <path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="#090E1C" stroke="#1C3350" stroke-width="0.9" stroke-dasharray="679" stroke-dashoffset="0" class="draw" style="--len:679;animation-delay:0.36s"/>
+          <path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="#090E1C"/><path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="url(#scanP)"/><path d="M11 0 H190 V145 L179 156 H0 V11 Z" fill="none" stroke="#1C3350" stroke-width="0.9" stroke-dasharray="679" stroke-dashoffset="0" class="draw" style="--len:679;animation-delay:0.36s"/>
           <g class="breathe" style="animation-duration:8.6s;
              animation-delay:2.4499999999999997s"><rect x="14" y="0" width="162"
              height="2" rx="1" fill="#A5F3FC" class="grow" style="animation-delay:0.54s"/></g>

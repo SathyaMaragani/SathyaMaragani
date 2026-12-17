@@ -768,6 +768,19 @@ def _drawn(length, delay=0.2):
     return (f' stroke-dasharray="{length:.0f}" stroke-dashoffset="0" class="draw"'
             f' style="--len:{length:.0f};animation-delay:{delay:.2f}s"')
 
+# Two rects, tiled — not one line element per scan row.
+SCAN_DEFS = """<defs>
+    <pattern id="scanP" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="1.1" fill="#9EE8FF" opacity="0.07"/>
+    </pattern>
+  </defs>"""
+
+def _panel_seed(name):
+    """Delays derived from the asset's name, so panels fall out of sync with
+    each other but stay byte-identical between runs — an unseeded offset
+    would make the bot commit fresh churn every night."""
+    return random.Random(f"holo:{name}")
+
 def _chamfer(x, y, w, h, n=11):
     """
     Notched-corner panel outline — the top-left and bottom-right corners cut
@@ -785,8 +798,10 @@ def _chamfer_len(w, h, n=11):
 def _holo_frame(x, y, w, h, fill, stroke, sw=0.9, delay=None, n=11):
     """One chamfered panel, optionally drawing its own outline on load."""
     drawn = "" if delay is None else _drawn(_chamfer_len(w, h, n), delay)
-    return (f'<path d="{_chamfer(x, y, w, h, n)}" fill="{fill}" stroke="{stroke}" '
-            f'stroke-width="{sw}"{drawn}/>')
+    d = _chamfer(x, y, w, h, n)
+    return (f'<path d="{d}" fill="{fill}"/>'
+            f'<path d="{d}" fill="url(#scanP)"/>'
+            f'<path d="{d}" fill="none" stroke="{stroke}" stroke-width="{sw}"{drawn}/>')
 
 def _rule(x1, y, x2, color, delay=0.2, width=1, loop=True, period=7.0):
     """
@@ -828,7 +843,7 @@ def _count_up(value, x, y, size, fill, anchor="start", weight="700",
     the final value is visible. Anything under ten just appears — a
     three-frame count to 2 is fidgeting, not polish.
     """
-    family = family or SANS
+    family = family or MONO
     attrs = (f'x="{x}" y="{y}" text-anchor="{anchor}" font-size="{size}" '
              f'font-weight="{weight}" fill="{fill}" font-family="{family}"')
     try:
@@ -1102,6 +1117,7 @@ def generate_hero_svg(config):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
+  {SCAN_DEFS}
   <defs>
     <linearGradient id="voidGrad" x1="0" y1="0" x2="0.15" y2="1">
       <stop offset="0%" stop-color="{P["void"]}"/>
@@ -1277,6 +1293,7 @@ def generate_about_svg(config):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
+  {SCAN_DEFS}
   <rect width="{W}" height="{H}" fill="transparent"/>
   {cards_svg}
 </svg>'''
@@ -1285,6 +1302,16 @@ def generate_about_svg(config):
 # SVG GENERATION — Section header
 # ============================================================
 
+def _upper_safe(markup):
+    """Upper-case a caller's note without breaking the entities already in
+    it: "&#183;" must not become "&#183;" with an upper-cased name, and a
+    future "&amp;" must not become "&AMP;" — which is not an entity at all
+    and would fail XML parsing."""
+    import re as _re
+    return _re.sub(r"&[#A-Za-z0-9]+;|[^&]+",
+                   lambda m: m.group(0) if m.group(0).startswith("&")
+                   else m.group(0).upper(), str(markup))
+
 def _section_header(icon_name, title, note, w=840, accent=None):
     """Icon + title on the left, a muted note on the right, over a hairline."""
     accent = accent or P["cyan"]
@@ -1292,7 +1319,7 @@ def _section_header(icon_name, title, note, w=840, accent=None):
     if note:
         note_svg = (f'<text x="{w - 25}" y="26" text-anchor="end" font-size="9.5" '
                     f'letter-spacing="0.8" fill="{P["text_muted"]}" font-family="{MONO}" '
-                    f'class="fade"{_d(0.35)}>{str(note).upper()}</text>')
+                    f'class="fade"{_d(0.35)}>{_upper_safe(note)}</text>')
     label = safe_text(str(title).upper())
     return (f'<g transform="translate(25,10)">{ui_icon(icon_name, 16, accent)}</g>'
             f'<text x="47" y="26" font-size="13.5" font-weight="700" letter-spacing="2.4" '
@@ -1343,6 +1370,7 @@ def generate_tech_svg(tech_stack):
     note = f'{len(all_techs)} detected from repository languages and topics'
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
+  {SCAN_DEFS}
   <rect width="{W}" height="{H}" fill="transparent"/>
   {_section_header("code", "Tech Stack", note, W, P["cyan_soft"])}
   {tiles}
@@ -1431,6 +1459,7 @@ def generate_stats_svg(user_data, stats):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
+  {SCAN_DEFS}
   <defs>
     <linearGradient id="panelEdge" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{P["edge_glow"]}" stop-opacity="0.8"/>
@@ -1449,7 +1478,7 @@ def generate_stats_svg(user_data, stats):
   <g class="rise"{_d(0.12)}>
     {_holo_frame(L_X, C_Y, L_W, C_H, P["panel"], "url(#panelEdge)", 0.9, 0.18)}
     <text x="{L_X + 20}" y="{C_Y + 27}" font-size="14" font-weight="700"
-          fill="{P["text_bright"]}" font-family="{SANS}">{username}</text>
+          fill="{P["text_bright"]}" font-family="{MONO}" letter-spacing="1">{username}</text>
     <rect x="{L_X + 15}" y="{C_Y + 40}" width="{L_W - 30}" height="1" fill="{P["edge"]}"/>
     {rows_svg}
   </g>
@@ -1457,7 +1486,7 @@ def generate_stats_svg(user_data, stats):
   <g class="rise"{_d(0.2)}>
     {_holo_frame(R_X, C_Y, R_W, C_H, P["panel"], "url(#panelEdge)", 0.9, 0.26)}
     <text x="{R_X + 20}" y="{C_Y + 27}" font-size="14" font-weight="700"
-          fill="{P["cyan"]}" font-family="{SANS}">Most Used Languages</text>
+          fill="{P["cyan"]}" font-family="{MONO}" letter-spacing="1.6">MOST USED LANGUAGES</text>
     <text x="{R_X + R_W - 20}" y="{C_Y + 27}" text-anchor="end" font-size="10"
           fill="{P["text_dim"]}" font-family="{SANS}">share of repos by primary language</text>
     <rect x="{R_X + 15}" y="{C_Y + 40}" width="{R_W - 30}" height="1" fill="{P["edge"]}"/>
@@ -1522,6 +1551,7 @@ def generate_identity_svg(user_data, config, stats):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
+  {SCAN_DEFS}
   <defs>
     <linearGradient id="idPanel" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{P["panel"]}"/>
@@ -1721,6 +1751,7 @@ def generate_activity_svg(contribution_data):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
+  {SCAN_DEFS}
   <rect width="{W}" height="{H}" fill="transparent"/>
   {_section_header("zap", "Activity", "rolling 12 months", W, P["magenta"])}
   {tiles_svg}
@@ -1833,10 +1864,11 @@ def generate_contribution_svg(contribution_data):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
+  {SCAN_DEFS}
   <rect width="{W}" height="{H}" fill="transparent"/>
   <g transform="translate(25,9)">{ui_icon("calendar", 17, P["cyan_pale"])}</g>
   <text x="49" y="25" font-size="15" font-weight="700" fill="{P["text_bright"]}"
-        font-family="{SANS}" class="fade">{total} contributions in the last year</text>
+        font-family="{MONO}" letter-spacing="1.6" class="fade">{total} CONTRIBUTIONS / 12 MO</text>
   <text x="{W - 25}" y="25" text-anchor="end" font-size="10.5" fill="{P["text_muted"]}"
         font-family="{SANS}" class="fade">public activity, rolling 12 months</text>
   {_rule(25, 36.5, W - 25, P["edge"], 0.2)}
@@ -1916,8 +1948,11 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
     accent = P["cyan"]
 
     badge_w = max(44, text_width(badge, 9) + 18)
-    name = safe_text(fit_text(raw_name, W - PAD * 2 - badge_w - 10, 13,
-                              bold=True, mono=True))
+    # 0.3px of letter-spacing per glyph is invisible to fit_text, so the
+    # budget is reduced by the worst case rather than the measurement
+    # being trusted at face value.
+    name_budget = W - PAD * 2 - badge_w - 10 - 0.3 * len(raw_name)
+    name = safe_text(fit_text(raw_name, name_budget, 13, bold=True, mono=True))
 
     # Two description lines instead of one truncated line — GitHub blurbs are
     # usually longer than a single 380px row can hold.
@@ -1963,6 +1998,7 @@ def generate_repo_card_svg(repo, index=0, with_topics=True, with_desc=True):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
+  {SCAN_DEFS}
   <defs>
     <linearGradient id="cardEdge{index}" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="{accent}" stop-opacity="0.55"/>
@@ -2006,6 +2042,7 @@ def generate_footer_svg(config):
 
     return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}">
   {ANIM_CSS}
+  {SCAN_DEFS}
   <defs>
     <!-- userSpaceOnUse: the rule is a zero-height <line>, and a bounding-box
          gradient on one degenerates to nothing. -->
@@ -2024,7 +2061,8 @@ def generate_footer_svg(config):
   </g>
   <g transform="translate({W/2 - 90},32)">{ui_icon("heart", 16, P["cyan_pale"])}</g>
   <text x="{W/2 + 10}" y="45" text-anchor="middle" font-size="15" font-weight="700"
-        fill="{P["text_bright"]}" font-family="{SANS}" class="rise">Thanks for visiting</text>
+        fill="{P["text_bright"]}" font-family="{MONO}" letter-spacing="2.2"
+        class="rise">THANKS FOR VISITING</text>
   <text x="{W/2}" y="70" text-anchor="middle" font-size="13" fill="{P["cyan"]}"
         font-family="{SANS}" class="rise"{_d(0.12)}>{message}</text>
   <text x="{W/2}" y="92" text-anchor="middle" font-size="10.5" font-style="italic"

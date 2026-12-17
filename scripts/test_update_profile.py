@@ -336,7 +336,9 @@ def test_contributions():
         "weeks": [{"contributionDays": [
             {"contributionCount": 5, "date": "2026-01-01", "weekday": 0}]}]}}
     root = ET.fromstring(up.generate_contribution_svg(real))
-    assert any("5 contributions" in (e.text or "") for e in root.iter())
+    # The band now reads "5 CONTRIBUTIONS / 12 MO"; what matters is that
+    # the real total reaches the output, not the wording around it.
+    assert any("5 CONTRIBUTIONS" in (e.text or "") for e in root.iter())
     check("real contribution data renders the real total")
 
 

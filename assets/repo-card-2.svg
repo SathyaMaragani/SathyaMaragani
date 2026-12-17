@@ -40,6 +40,11 @@
     @keyframes sweep{0%,72%{opacity:0;transform:translateY(0)}74%{opacity:.55}80%{opacity:0;transform:translateY(300px)}100%{opacity:0;transform:translateY(300px)}}
   </style>
   <defs>
+    <pattern id="scanP" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="1.1" fill="#9EE8FF" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <defs>
     <linearGradient id="cardEdge2" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#1C3350" stop-opacity="0.25"/>
@@ -51,7 +56,7 @@
     </linearGradient>
   </defs>
   <g class="rise">
-    <path d="M12 1 H379 V138 L368 149 H1 V12 Z" fill="#090E1C" stroke="url(#cardEdge2)" stroke-width="0.9"/>
+    <path d="M12 1 H379 V138 L368 149 H1 V12 Z" fill="#090E1C"/><path d="M12 1 H379 V138 L368 149 H1 V12 Z" fill="url(#scanP)"/><path d="M12 1 H379 V138 L368 149 H1 V12 Z" fill="none" stroke="url(#cardEdge2)" stroke-width="0.9"/>
     <g class="breathe" style="animation-duration:8.2s;animation-delay:1.4s">
       <rect x="1" y="1" width="378" height="2.5" rx="1.25" fill="url(#cardTop2)"/>
     </g>

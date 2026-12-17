@@ -40,6 +40,11 @@
     @keyframes sweep{0%,72%{opacity:0;transform:translateY(0)}74%{opacity:.55}80%{opacity:0;transform:translateY(300px)}100%{opacity:0;transform:translateY(300px)}}
   </style>
   <defs>
+    <pattern id="scanP" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="1.1" fill="#9EE8FF" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <defs>
     <linearGradient id="cardEdge3" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.55"/>
       <stop offset="100%" stop-color="#1C3350" stop-opacity="0.25"/>
@@ -51,20 +56,20 @@
     </linearGradient>
   </defs>
   <g class="rise">
-    <path d="M12 1 H379 V138 L368 149 H1 V12 Z" fill="#090E1C" stroke="url(#cardEdge3)" stroke-width="0.9"/>
+    <path d="M12 1 H379 V138 L368 149 H1 V12 Z" fill="#090E1C"/><path d="M12 1 H379 V138 L368 149 H1 V12 Z" fill="url(#scanP)"/><path d="M12 1 H379 V138 L368 149 H1 V12 Z" fill="none" stroke="url(#cardEdge3)" stroke-width="0.9"/>
     <g class="breathe" style="animation-duration:8.8s;animation-delay:1.7s">
       <rect x="1" y="1" width="378" height="2.5" rx="1.25" fill="url(#cardTop3)"/>
     </g>
 
     <text x="18" y="32" font-size="13" font-weight="700" letter-spacing="0.3"
-          fill="#DFF7FF" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">Personal-WebCV</text>
+          fill="#DFF7FF" font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace">PaluAI</text>
     <rect x="318.0" y="17" width="44.0" height="19" rx="9.5"
           fill="#0C1324" stroke="#1C3350" stroke-width="0.5"/>
     <text x="340.0" y="30" text-anchor="middle" font-size="9"
           fill="#587F99" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Public</text>
 
-    <text x="18" y="56" font-size="12" fill="#7AA6C2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" class="fade" style="animation-delay:0.20s">No description provided</text>
-    <circle cx="23" cy="100" r="5" fill="#3178C6"/><text x="34" y="104" font-size="11" fill="#7AA6C2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">TypeScript</text>
+    <text x="18" y="56" font-size="12" fill="#7AA6C2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" class="fade" style="animation-delay:0.20s">Free self-hosted Jules-style coding agent: Gemini CLI on</text><text x="18" y="73" font-size="12" fill="#7AA6C2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" class="fade" style="animation-delay:0.27s">GitHub Actions</text>
+    <circle cx="23" cy="100" r="5" fill="#3776AB"/><text x="34" y="104" font-size="11" fill="#7AA6C2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">Python</text>
     <g transform="translate(272,93)"><g transform="scale(0.5000)" fill="#FF2E88"><path d="m12.672.668 3.059 6.197 6.838.993a.75.75 0 0 1 .416 1.28l-4.948 4.823 1.168 6.812a.75.75 0 0 1-1.088.79L12 18.347l-6.116 3.216a.75.75 0 0 1-1.088-.791l1.168-6.811-4.948-4.823a.749.749 0 0 1 .416-1.279l6.838-.994L11.327.668a.75.75 0 0 1 1.345 0Z"/></g></g><text x="288" y="104" font-size="11" fill="#7AA6C2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">0</text><g transform="translate(320,93)"><g transform="scale(0.5000)" fill="#587F99"><path d="M8.75 19.25a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0ZM15 4.75a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0Zm-12.5 0a3.25 3.25 0 1 1 6.5 0 3.25 3.25 0 0 1-6.5 0ZM5.75 6.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 5.75 6.5ZM12 21a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 12 21Zm6.25-14.5a1.75 1.75 0 1 0-.001-3.501A1.75 1.75 0 0 0 18.25 6.5Z"/><path d="M6.5 7.75v1A2.25 2.25 0 0 0 8.75 11h6.5a2.25 2.25 0 0 0 2.25-2.25v-1H19v1a3.75 3.75 0 0 1-3.75 3.75h-6.5A3.75 3.75 0 0 1 5 8.75v-1Z"/><path d="M11.25 16.25v-5h1.5v5h-1.5Z"/></g></g><text x="336" y="104" font-size="11" fill="#7AA6C2" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif">0</text>
     
   </g>

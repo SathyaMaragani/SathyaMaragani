@@ -40,6 +40,11 @@
     @keyframes sweep{0%,72%{opacity:0;transform:translateY(0)}74%{opacity:.55}80%{opacity:0;transform:translateY(300px)}100%{opacity:0;transform:translateY(300px)}}
   </style>
   <defs>
+    <pattern id="scanP" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="1.1" fill="#9EE8FF" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <defs>
     <linearGradient id="idPanel" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#090E1C"/>
       <stop offset="100%" stop-color="#070B16"/>
@@ -51,7 +56,7 @@
   </defs>
   <rect width="840" height="122" fill="transparent"/>
   <g class="rise">
-    <path d="M38 8 H815 V95 L802 108 H25 V21 Z" fill="url(#idPanel)" stroke="url(#idEdge)" stroke-width="0.9" stroke-dasharray="1765" stroke-dashoffset="0" class="draw" style="--len:1765;animation-delay:0.15s"/>
+    <path d="M38 8 H815 V95 L802 108 H25 V21 Z" fill="url(#idPanel)"/><path d="M38 8 H815 V95 L802 108 H25 V21 Z" fill="url(#scanP)"/><path d="M38 8 H815 V95 L802 108 H25 V21 Z" fill="none" stroke="url(#idEdge)" stroke-width="0.9" stroke-dasharray="1765" stroke-dashoffset="0" class="draw" style="--len:1765;animation-delay:0.15s"/>
     <g class="breathe" style="animation-duration:7s"><rect x="25" y="8" width="4"
           height="100" rx="2" fill="#FF2E88" opacity="0.9"/></g>
     <text x="50" y="46" font-size="23" font-weight="700" fill="#DFF7FF"

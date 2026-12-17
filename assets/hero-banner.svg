@@ -40,6 +40,11 @@
     @keyframes sweep{0%,72%{opacity:0;transform:translateY(0)}74%{opacity:.55}80%{opacity:0;transform:translateY(300px)}100%{opacity:0;transform:translateY(300px)}}
   </style>
   <defs>
+    <pattern id="scanP" width="3" height="3" patternUnits="userSpaceOnUse">
+      <rect width="3" height="1.1" fill="#9EE8FF" opacity="0.07"/>
+    </pattern>
+  </defs>
+  <defs>
     <linearGradient id="voidGrad" x1="0" y1="0" x2="0.15" y2="1">
       <stop offset="0%" stop-color="#04060F"/>
       <stop offset="55%" stop-color="#0A0A1E"/>
