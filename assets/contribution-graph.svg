@@ -47,7 +47,7 @@
   <rect width="840" height="187" fill="transparent"/>
   <g transform="translate(25,9)"><g transform="scale(0.7083)" fill="#A5F3FC"><path d="M6.75 0a.75.75 0 0 1 .75.75V3h9V.75a.75.75 0 0 1 1.5 0V3h2.75c.966 0 1.75.784 1.75 1.75v16a1.75 1.75 0 0 1-1.75 1.75H3.25a1.75 1.75 0 0 1-1.75-1.75v-16C1.5 3.784 2.284 3 3.25 3H6V.75A.75.75 0 0 1 6.75 0ZM21 9.5H3v11.25c0 .138.112.25.25.25h17.5a.25.25 0 0 0 .25-.25Zm-17.75-5a.25.25 0 0 0-.25.25V8h18V4.75a.25.25 0 0 0-.25-.25Z"/></g></g>
   <text x="49" y="25" font-size="15" font-weight="700" fill="#DFF7FF"
-        font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" letter-spacing="1.6" class="fade">599 CONTRIBUTIONS / 12 MO</text>
+        font-family="ui-monospace,SFMono-Regular,Consolas,Monaco,monospace" letter-spacing="1.6" class="fade">600 CONTRIBUTIONS / 12 MO</text>
   <text x="815" y="25" text-anchor="end" font-size="10.5" fill="#587F99"
         font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" class="fade">public activity, rolling 12 months</text>
   <g class="breathe" style="animation-duration:7.0s;animation-delay:1.40s"><line x1="25" y1="36.5" x2="815" y2="36.5" stroke="#1C3350" stroke-width="1" stroke-dasharray="790" stroke-dashoffset="0" class="draw" style="--len:790;animation-delay:0.20s"/></g>
@@ -133,8 +133,8 @@
     <rect x="165" y="146" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.31s"/>
     <rect x="180" y="56" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.25s"/>
     <rect x="180" y="71" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.26s"/>
-    <rect x="180" y="86" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.27s"/>
-    <rect x="180" y="101" width="12" height="12" rx="2.5" fill="#124B61" class="pop" style="animation-delay:0.29s"/>
+    <rect x="180" y="86" width="12" height="12" rx="2.5" fill="#124B61" class="pop" style="animation-delay:0.27s"/>
+    <rect x="180" y="101" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.29s"/>
     <rect x="180" y="116" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.30s"/>
     <rect x="180" y="131" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.31s"/>
     <rect x="180" y="146" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.32s"/>
@@ -205,8 +205,8 @@
     <rect x="330" y="71" width="12" height="12" rx="2.5" fill="#0E7490" class="pop" style="animation-delay:0.37s"/>
     <rect x="330" y="86" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.38s"/>
     <rect x="330" y="101" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.40s"/>
-    <rect x="330" y="116" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.41s"/>
-    <rect x="330" y="131" width="12" height="12" rx="2.5" fill="#124B61" class="pop" style="animation-delay:0.42s"/>
+    <rect x="330" y="116" width="12" height="12" rx="2.5" fill="#124B61" class="pop" style="animation-delay:0.41s"/>
+    <rect x="330" y="131" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.42s"/>
     <rect x="330" y="146" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.43s"/>
     <rect x="345" y="56" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.37s"/>
     <rect x="345" y="71" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.38s"/>
@@ -254,7 +254,7 @@
     <rect x="435" y="71" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.45s"/>
     <rect x="435" y="86" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.46s"/>
     <rect x="435" y="101" width="12" height="12" rx="2.5" fill="#124B61" class="pop" style="animation-delay:0.47s"/>
-    <rect x="435" y="116" width="12" height="12" rx="2.5" fill="#22D3EE" class="pop" style="animation-delay:0.48s"/>
+    <rect x="435" y="116" width="12" height="12" rx="2.5" fill="#0E7490" class="pop" style="animation-delay:0.48s"/>
     <rect x="435" y="131" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.50s"/>
     <rect x="435" y="146" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.51s"/>
     <rect x="450" y="56" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.45s"/>
@@ -371,7 +371,7 @@
     <rect x="675" y="146" width="12" height="12" rx="2.5" fill="#FF2E88" class="pop" style="animation-delay:0.68s"/>
     <rect x="690" y="56" width="12" height="12" rx="2.5" fill="#22D3EE" class="pop" style="animation-delay:0.62s"/>
     <rect x="690" y="71" width="12" height="12" rx="2.5" fill="#FF2E88" class="pop" style="animation-delay:0.64s"/>
-    <rect x="690" y="86" width="12" height="12" rx="2.5" fill="#22D3EE" class="pop" style="animation-delay:0.65s"/>
+    <rect x="690" y="86" width="12" height="12" rx="2.5" fill="#FF2E88" class="pop" style="animation-delay:0.65s"/>
     <rect x="690" y="101" width="12" height="12" rx="2.5" fill="#FF2E88" class="pop" style="animation-delay:0.66s"/>
     <rect x="690" y="116" width="12" height="12" rx="2.5" fill="#22D3EE" class="pop" style="animation-delay:0.67s"/>
     <rect x="690" y="131" width="12" height="12" rx="2.5" fill="#22D3EE" class="pop" style="animation-delay:0.68s"/>
@@ -410,8 +410,8 @@
     <rect x="765" y="101" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.71s"/>
     <rect x="765" y="116" width="12" height="12" rx="2.5" fill="#0E7490" class="pop" style="animation-delay:0.73s"/>
     <rect x="765" y="131" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.74s"/>
-    <rect x="765" y="146" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.75s"/>
-    <rect x="780" y="56" width="12" height="12" rx="2.5" fill="#22D3EE" class="pop" style="animation-delay:0.69s"/>
+    <rect x="765" y="146" width="12" height="12" rx="2.5" fill="#124B61" class="pop" style="animation-delay:0.75s"/>
+    <rect x="780" y="56" width="12" height="12" rx="2.5" fill="#0E7490" class="pop" style="animation-delay:0.69s"/>
     <rect x="780" y="71" width="12" height="12" rx="2.5" fill="#0E7490" class="pop" style="animation-delay:0.70s"/>
     <rect x="780" y="86" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.71s"/>
     <rect x="780" y="101" width="12" height="12" rx="2.5" fill="#121D33" class="fade" style="animation-delay:0.72s"/>
