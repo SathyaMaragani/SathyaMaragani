@@ -45,14 +45,14 @@
 <!-- PROFILE:ACTIVITY:START -->
 <div align="center">
   <img src="assets/activity-card.svg" width="100%"
-       alt="Public activity over the last twelve months — 321 commits, 268 pull requests, 1 issues opened, active on 103 of the last 371 days, longest streak 62 days, current streak 3 days"/>
+       alt="Public activity over the last twelve months — 323 commits, 268 pull requests, 1 issues opened, active on 103 of the last 365 days, longest streak 62 days, current streak 3 days"/>
 </div>
 <!-- PROFILE:ACTIVITY:END -->
 
 <!-- PROFILE:CONTRIBUTIONS:START -->
 <div align="center">
   <img src="assets/contribution-graph.svg" width="100%"
-       alt="Contribution calendar — 629 contributions in the last year"/>
+       alt="Contribution calendar — 631 contributions in the last year"/>
 </div>
 <!-- PROFILE:CONTRIBUTIONS:END -->
 
