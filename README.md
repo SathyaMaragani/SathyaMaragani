@@ -45,14 +45,14 @@
 <!-- PROFILE:ACTIVITY:START -->
 <div align="center">
   <img src="assets/activity-card.svg" width="100%"
-       alt="Public activity over the last twelve months — 323 commits, 268 pull requests, 1 issues opened, active on 103 of the last 369 days, longest streak 62 days"/>
+       alt="Public activity over the last twelve months — 328 commits, 268 pull requests, 1 issues opened, active on 104 of the last 370 days, longest streak 62 days, current streak 1 day"/>
 </div>
 <!-- PROFILE:ACTIVITY:END -->
 
 <!-- PROFILE:CONTRIBUTIONS:START -->
 <div align="center">
   <img src="assets/contribution-graph.svg" width="100%"
-       alt="Contribution calendar — 631 contributions in the last year"/>
+       alt="Contribution calendar — 636 contributions in the last year"/>
 </div>
 <!-- PROFILE:CONTRIBUTIONS:END -->
 
@@ -62,9 +62,9 @@
 <h3>Featured Repositories</h3>
 
 <a href="https://github.com/SathyaMaragani/LuckyLook"><img src="assets/repo-card-0.svg" alt="LuckyLook — A private AI for your Windows PC that knows what&apos;s on it. Ask about your files, screen, clipboard and browsing; runs locally with Ollama. — Python, 0 stars, 0 forks" width="48%"/></a>
-<a href="https://github.com/SathyaMaragani/NSWQuant"><img src="assets/repo-card-1.svg" alt="NSWQuant — TinyML order-book mid-price prediction (NIFTY, FI-2010, crypto): integer-only int8 model, C kernel, live dashboard — Jupyter Notebook, 0 stars, 0 forks" width="48%"/></a>
-<a href="https://github.com/SathyaMaragani/Experiment-4-PyTorch-CUDA"><img src="assets/repo-card-2.svg" alt="Experiment-4-PyTorch-CUDA — DL Lab Experiment 4: project repository, Git workflow and PyTorch-CUDA environment setup — Jupyter Notebook, 0 stars, 0 forks" width="48%"/></a>
-<a href="https://github.com/SathyaMaragani/Personal-WebCV"><img src="assets/repo-card-3.svg" alt="Personal-WebCV — TypeScript, 0 stars, 0 forks" width="48%"/></a>
+<a href="https://github.com/SathyaMaragani/Personal-WebCV"><img src="assets/repo-card-1.svg" alt="Personal-WebCV — TypeScript, 0 stars, 0 forks" width="48%"/></a>
+<a href="https://github.com/SathyaMaragani/NSWQuant"><img src="assets/repo-card-2.svg" alt="NSWQuant — TinyML order-book mid-price prediction (NIFTY, FI-2010, crypto): integer-only int8 model, C kernel, live dashboard — Jupyter Notebook, 0 stars, 0 forks" width="48%"/></a>
+<a href="https://github.com/SathyaMaragani/Experiment-4-PyTorch-CUDA"><img src="assets/repo-card-3.svg" alt="Experiment-4-PyTorch-CUDA — DL Lab Experiment 4: project repository, Git workflow and PyTorch-CUDA environment setup — Jupyter Notebook, 0 stars, 0 forks" width="48%"/></a>
 <a href="https://github.com/SathyaMaragani/PaluAI"><img src="assets/repo-card-4.svg" alt="PaluAI — Free self-hosted Jules-style coding agent: Gemini CLI on GitHub Actions — Python, 0 stars, 0 forks" width="48%"/></a>
 <a href="https://github.com/SathyaMaragani/Vesyn-MSA"><img src="assets/repo-card-5.svg" alt="Vesyn-MSA — Drug discovery agents that remember what they learned: a multi-agent retrosynthesis system with Hindsight memory. — TypeScript, 1 stars, 0 forks" width="48%"/></a>
 
